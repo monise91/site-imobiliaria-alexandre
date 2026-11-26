@@ -20,7 +20,7 @@ export function PaginaAnunciar() {
       evento.preventDefault();
       evento.stopPropagation();
       const desejo = finalidade.options[finalidade.selectedIndex].text;
-      const linhas = [desejo === "Avaliação" ? "Olá, quero avaliar meu imóvel." : "Olá, quero anunciar meu imóvel."];
+      const linhas = [desejo === "Avaliação" ? "Olá, vim do site. Quero avaliar meu imóvel." : "Olá, vim do site. Quero anunciar meu imóvel."];
       linhas.push("Quero: " + desejo);
       anuncio.querySelectorAll(".anuncio__campos label").forEach((rotulo) => {
         const campo = rotulo.querySelector("select, input, textarea");
@@ -45,7 +45,7 @@ export function PaginaAnunciar() {
         })
       }).finally(() => {
         if (aviso) aviso.hidden = false;
-        window.open("https://wa.me/5514981066430?text=" + encodeURIComponent(linhas.join("\n")), "_blank", "noopener");
+        window.open("https://wa.me/5514981066430?text=Ol%C3%A1%2C%20vim%20do%20site.%20Quero%20falar%20com%20o%20corretor." + encodeURIComponent(linhas.join("\n")), "_blank", "noopener");
       });
     }
 
@@ -54,7 +54,7 @@ export function PaginaAnunciar() {
   }, [conteudo, location.hash, location.href]);
 
   return (
-    <Layout classeCorpo="pagina-anunciar" zap="Olá, quero anunciar um imóvel.">
+    <Layout classeCorpo="pagina-anunciar" zap="Olá, vim do site. Quero anunciar um imóvel.">
       <Seo
         titulo="Anuncie seu imóvel · José Amim Alexandre"
         descricao="Anuncie seu imóvel com José Amim Alexandre, corretor de imóveis. Venda, aluguel, permuta e avaliação. CRECI 31.552-F."

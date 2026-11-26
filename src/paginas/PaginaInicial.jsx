@@ -118,7 +118,7 @@ export function PaginaInicial() {
       evento.preventDefault();
       evento.stopPropagation();
       const desejo = finalidade.options[finalidade.selectedIndex].text;
-      const linhas = ["Olá, estou procurando um imóvel."];
+      const linhas = ["Olá, vim do site. Estou procurando um imóvel."];
       procura.querySelectorAll(".anuncio__campos label").forEach((rotulo) => {
         const campo = rotulo.querySelector("select, input, textarea");
         if (!campo || campo.type === "checkbox" || !String(campo.value).trim()) return;
@@ -140,7 +140,7 @@ export function PaginaInicial() {
         })
       }).finally(() => {
         if (aviso) aviso.hidden = false;
-        window.open("https://wa.me/5514981066430?text=" + encodeURIComponent(linhas.join("\n")), "_blank", "noopener");
+        window.open("https://wa.me/5514981066430?text=Ol%C3%A1%2C%20vim%20do%20site.%20Quero%20falar%20com%20o%20corretor." + encodeURIComponent(linhas.join("\n")), "_blank", "noopener");
       });
     }
 
@@ -189,7 +189,7 @@ export function PaginaInicial() {
   }, [conteudo]);
 
   return (
-    <Layout zap="Olá, quero falar com o corretor." ocultarZapNoHero>
+    <Layout zap="Olá, vim do site. Quero falar com o corretor." ocultarZapNoHero>
       <Seo
         titulo="José Amim Alexandre · Corretor de imóveis · Mais de 40 anos no mercado"
         descricao="José Amim Alexandre, corretor de imóveis em Conchas, SP. Mais de 40 anos no mercado. Aluguel, compra, permuta e avaliação. CRECI 31.552-F."

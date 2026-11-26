@@ -1,0 +1,56 @@
+---
+description: Como organizar fotos de imóveis (Monise adiciona, agente renomeia)
+alwaysApply: true
+---
+
+# Fotos de imóveis
+
+## Quem faz o quê
+
+- **Monise:** adiciona as fotos brutas (pasta nova ou arquivos soltos em `assets/venda/`).
+- **Agente (Cursor):** renomeia pastas/arquivos, define ordem, capa e atualiza o site (`imoveis.js` + cards HTML).
+- **Painel de imóveis:** fora do escopo agora. Só no futuro, se o dono pagar para editar sozinho.
+
+## Padrão de pasta e nomes
+
+```
+assets/venda/NN-slug-curto/     ← comprar / permuta
+assets/aluguel/NN-slug-curto/   ← alugar
+  capa.jpg   (ou capa.png)
+  01.jpg
+  02.jpg
+  ...
+```
+
+- `NN` = código com 2 dígitos (`01`, `02`…), igual ao `codigo` do imóvel.
+- `slug-curto` = rua ou nome curto em minúsculas, sem acento (ex.: `04-yamine`, `09-manoel-fescina`).
+- `capa` = foto principal (card + primeira da galeria).
+- Demais fotos: `01.jpg`, `02.jpg`… na ordem de exibição.
+- Preferir `.jpg` ou `.webp` (`.png` ok na capa se vier assim). Sem espaços nem nomes de celular (`IMG_…`, UUID).
+
+## Marca d'água (obrigatório)
+
+**Nunca** publicar foto de imóvel no site sem marca d'água.
+
+- Em **todo** card, categoria e galeria: `<span class="foto__marca" aria-hidden="true"><img src="assets/marca_d'agua.png" alt=""></span>` por cima da `<img>`.
+- Em `PaginaImovel.jsx`, a marca já entra no componente `Foto` e no mosaico principal — manter.
+- Conferir visualmente no navegador antes de considerar pronto.
+- Se a foto já vier com marca gravada no arquivo, **ainda assim** manter o `foto__marca` do site (padrão único).
+
+## Ao receber fotos novas
+
+1. Criar/renomear a pasta para `NN-slug-curto`.
+2. Escolher a melhor fachada/ambiente como `capa.jpg`.
+3. Renomear o resto em ordem `01`, `02`…
+4. Se a foto for enorme, comprimir (lado maior ~1600px) antes de publicar.
+5. Atualizar `src/dados/imoveis.js` e os cards em `src/conteudo/*.html` (home, comprar, alugar, permuta).
+6. **Incluir marca d'água** em cada foto exibida (ver seção acima).
+7. Se não houver valor: `preco: ""` e "Valor sob consulta" (ver regra `imovel-sem-valor`).
+
+## Não fazer
+
+- Não deixar pastas `imovel_1` / `Imovel_3` (usar `NN-slug`).
+- Não inventar fatos do imóvel.
+- Não commitar/push sem pedido.
+- Não misturar fotos de imóveis diferentes na mesma pasta.
+- Não publicar card/galeria sem `foto__marca`.

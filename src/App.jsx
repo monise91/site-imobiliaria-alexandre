@@ -13,7 +13,7 @@ function Comprar() {
     <PaginaEstatica
       html={comprarHtml}
       classeCorpo="pagina-lista"
-      zap="Olá, quero saber sobre imóveis à venda em Conchas."
+      zap="Olá, vim do site. Quero saber sobre imóveis à venda em Conchas."
       titulo="Comprar imóvel · José Amim Alexandre"
       descricao="Imóveis à venda em Conchas com José Amim Alexandre, corretor de imóveis. CRECI 31.552-F."
     />
@@ -25,7 +25,7 @@ function Alugar() {
     <PaginaEstatica
       html={alugarHtml}
       classeCorpo="pagina-lista"
-      zap="Olá, quero saber sobre imóveis para alugar em Conchas."
+      zap="Olá, vim do site. Quero saber sobre imóveis para alugar em Conchas."
       titulo="Alugar imóvel · José Amim Alexandre"
       descricao="Imóveis para alugar em Conchas com José Amim Alexandre, corretor de imóveis. CRECI 31.552-F."
     />
@@ -37,7 +37,7 @@ function Permuta() {
     <PaginaEstatica
       html={permutaHtml}
       classeCorpo="pagina-lista"
-      zap="Olá, quero falar sobre permuta de um imóvel em Conchas."
+      zap="Olá, vim do site. Quero falar sobre permuta de um imóvel em Conchas."
       titulo="Permuta de imóvel · José Amim Alexandre"
       descricao="Permuta de imóveis em Conchas com José Amim Alexandre, corretor de imóveis. CRECI 31.552-F."
     />
@@ -49,7 +49,7 @@ function Politica() {
     <PaginaEstatica
       html={politicaHtml}
       classeCorpo="pagina-imovel"
-      zap="Olá, quero falar com o corretor."
+      zap="Olá, vim do site. Quero falar com o corretor."
       titulo="Política de privacidade · José Amim Alexandre"
       descricao="Como o escritório de José Amim Alexandre, em Conchas, trata os dados de quem visita o site ou chama no WhatsApp e no telefone."
     />

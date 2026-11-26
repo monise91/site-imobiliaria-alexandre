@@ -35,7 +35,7 @@ export function PaginaImovel() {
 
   if (!imovel) {
     return (
-      <Layout classeCorpo="pagina-imovel" zap="Olá, quero falar com o corretor.">
+      <Layout classeCorpo="pagina-imovel" zap="Olá, vim do site. Quero falar com o corretor.">
         <Seo
           titulo="Imóvel não encontrado · José Amim Alexandre"
           descricao="Esse anúncio não está na vitrine de José Amim Alexandre, em Conchas."
@@ -53,18 +53,18 @@ export function PaginaImovel() {
   const bruto = imovel.titulo + " em " + imovel.cidade + ". " + imovel.operacao + ", " + imovel.tipo + ". " + imovel.descricao;
   const resumo = bruto.length > 155 ? bruto.slice(0, 155).replace(/\s+\S*$/, "") + "…" : bruto;
   const destino = destinos[(imovel.operacao || "").toLowerCase()] || destinos.comprar;
-  const textoWhats = "Olá, quero saber sobre " + imovel.titulo + " em " + imovel.cidade + ".";
-  const textoVisita = "Olá, quero agendar uma visita a " + imovel.titulo + " em " + imovel.cidade + ".";
+  const textoWhats = "Olá, vim do site. Quero saber sobre " + imovel.titulo + " em " + imovel.cidade + ".";
+  const textoVisita = "Olá, vim do site. Quero agendar uma visita a " + imovel.titulo + " em " + imovel.cidade + ".";
   const preco = imovel.preco || "Valor sob consulta";
-  const textoShare = imovel.titulo + " em " + imovel.cidade + ". " + preco + ". " + location.href;
+  const textoShare = "Olá, vim do site. " + imovel.titulo + " em " + imovel.cidade + ". " + preco + ". " + location.href;
   const mapa = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(imovel.endereco);
   const unica = imovel.imagens.length < 2;
   const muitas = imovel.imagens.length > 5;
   const foto = imovel.imagens[indice] || imovel.imagens[0];
-  const zap = (texto) => "https://wa.me/5514981066430?text=" + encodeURIComponent(texto);
+  const zap = (texto) => "https://wa.me/5514981066430?text=Ol%C3%A1%2C%20vim%20do%20site.%20Quero%20falar%20com%20o%20corretor." + encodeURIComponent(texto);
 
   return (
-    <Layout classeCorpo="pagina-imovel" zap="Olá, quero falar com o corretor.">
+    <Layout classeCorpo="pagina-imovel" zap="Olá, vim do site. Quero falar com o corretor.">
       <Seo titulo={imovel.titulo + " em " + imovel.cidade + " · José Amim Alexandre"} descricao={resumo} />
       <main className="ficha" id="ficha">
         <Link className="voltar" to="/">Voltar à página inicial</Link>

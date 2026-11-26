@@ -44,6 +44,13 @@ export function CrmMini() {
     function noClique(evento) {
       const link = evento.target.closest("a[href*='wa.me']");
       if (!link || link.closest(".crm-mini")) return;
+      // Só pede nome/telefone em botões de imóvel (card ou ficha).
+      // Flutuante, rodapé, cabeçalho e demais zaps gerais abrem o WhatsApp direto.
+      const deImovel =
+        link.matches(".card__whats") ||
+        link.closest(".ficha") ||
+        link.dataset.crm === "sim";
+      if (!deImovel) return;
       evento.preventDefault();
       evento.stopPropagation();
       setHref(link.href);

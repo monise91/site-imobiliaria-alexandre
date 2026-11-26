@@ -1,168 +1,597 @@
 export const imoveis = {
-      "turmalina": {
-        titulo: "Casa no Joanin Parise",
-        operacao: "Comprar",
-        tipo: "Casa",
-        cidade: "Conchas",
-        preco: "R$ 650.000",
-        codigo: "01",
-        endereco: "Rua Turmalina, 116 - Joanin Parise, Conchas - SP",
-        caracteristicas: ["2 quartos", "1 suíte", "1 banheiro", "Sala", "Cozinha", "1 vaga", "Casa no fundo"],
-        imagens: [
-          { src: "assets/venda/imovel_1/fachada_imovel_1.jpg", alt: "Fachada da casa à venda na Rua Turmalina, 116, Joanin Parise, Conchas" },
-          { src: "assets/venda/imovel_1/fd8d8be6-d416-4d61-bf89-b3ea6fb51a7b.jpg", alt: "Foto da casa à venda na Rua Turmalina, 116, Conchas" }
-        ],
-        descricao: "Casa à venda na Rua Turmalina, 116, no Joanin Parise, em Conchas. Tem 2 quartos, sendo um suíte, sala, cozinha, banheiro e 1 vaga de garagem. Há outra casa no fundo. Valor: R$ 650.000."
+  turmalina: {
+    titulo: "Casa no Joanin Parise",
+    operacao: "Comprar",
+    tipo: "Casa",
+    cidade: "Conchas",
+    preco: "R$ 650.000",
+    codigo: "01",
+    endereco: "Rua Turmalina, 116 - Joanin Parise, Conchas - SP",
+    caracteristicas: ["2 quartos", "1 suíte", "1 banheiro", "Sala", "Cozinha", "1 vaga", "Casa no fundo"],
+    imagens: [
+      {
+        src: "assets/venda/01-turmalina/capa.jpg",
+        alt: "Fachada da casa à venda na Rua Turmalina, 116, Joanin Parise, Conchas"
       },
-      "minas-750": {
-        titulo: "Casa na Rua Minas Gerais",
-        operacao: "Comprar",
-        tipo: "Casa",
-        cidade: "Conchas",
-        preco: "R$ 700.000",
-        codigo: "02",
-        endereco: "Rua Minas Gerais, 750 - Conchas - SP",
-        caracteristicas: ["2 quartos", "2 banheiros", "Sala", "Cozinha", "Lavanderia", "1 vaga"],
-        imagens: [
-          { src: "assets/venda/imovel_2/fachada_imovel_2.jpg", alt: "Fachada da casa à venda na Rua Minas Gerais, 750, Conchas" },
-          { src: "assets/venda/imovel_2/093258c2-3436-4680-996b-56c402f01b21.jpg", alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas" },
-          { src: "assets/venda/imovel_2/0d14aa54-03a5-482f-9ebe-b2a1ec69c114.jpg", alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas" },
-          { src: "assets/venda/imovel_2/0eb3fbf5-6842-42a8-b72d-f8220a37b405.jpg", alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas" },
-          { src: "assets/venda/imovel_2/1ae2a786-2c1f-423a-b821-48375e0b9308.jpg", alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas" },
-          { src: "assets/venda/imovel_2/2a864a77-b373-4b66-a921-06524ade1f36.jpg", alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas" },
-          { src: "assets/venda/imovel_2/55a43fce-bf1e-4191-a097-72b66578c682.jpg", alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas" },
-          { src: "assets/venda/imovel_2/676de2fb-f568-4241-8db2-71b5c264dd26.jpg", alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas" },
-          { src: "assets/venda/imovel_2/70216bd5-2532-4e53-b948-28affb1a429b.jpg", alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas" },
-          { src: "assets/venda/imovel_2/8c3ecc47-7463-4ab8-b24c-0a7e8fee7ba4.jpg", alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas" },
-          { src: "assets/venda/imovel_2/8eb7c01f-b36d-4437-b81e-9da403f3aee4.jpg", alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas" },
-          { src: "assets/venda/imovel_2/96256957-a3bd-436b-8d2c-bf34cd08e725.jpg", alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas" },
-          { src: "assets/venda/imovel_2/99ac6d7a-a7a1-4497-be01-7098bfca2907.jpg", alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas" },
-          { src: "assets/venda/imovel_2/9f1a745c-c9fc-4519-9e6a-eff599ab3863.jpg", alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas" },
-          { src: "assets/venda/imovel_2/b0ed9b49-8407-4a7d-acf5-7e60655484c0.jpg", alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas" },
-          { src: "assets/venda/imovel_2/c9dfc5aa-6712-4f0b-a5a2-148dd1fb5b82.jpg", alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas" },
-          { src: "assets/venda/imovel_2/d37e46a0-7fda-4ca3-904a-f298f8fcfff2.jpg", alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas" },
-          { src: "assets/venda/imovel_2/dd1b1329-b02b-4725-9df0-9155a9ad2356.jpg", alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas" },
-          { src: "assets/venda/imovel_2/e46504d3-7cf7-4dd7-8aa4-afb980fb6c58.jpg", alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas" },
-          { src: "assets/venda/imovel_2/eadbd1a0-30fd-4d28-aed6-fdb50408bad5.jpg", alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas" }
-        ],
-        descricao: "Casa à venda na Rua Minas Gerais, 750, em Conchas. Tem sala, 2 quartos, 2 banheiros, cozinha, lavanderia e 1 vaga de garagem. Valor: R$ 700.000."
-      },
-      "cinema-minas": {
-        titulo: "Antigo cinema",
-        operacao: "Comprar",
-        tipo: "Comercial",
-        cidade: "Conchas",
-        preco: "R$ 900.000",
-        codigo: "03",
-        endereco: "Rua Minas Gerais, 708 - Conchas - SP",
-        caracteristicas: ["Terreno de 554 m²", "Área construída de 407 m²"],
-        imagens: [
-          { src: "assets/venda/Imovel_3/fachada_imovel_3.jpg", alt: "Fachada do antigo cinema à venda na Rua Minas Gerais, 708, Conchas" }
-        ],
-        descricao: "Antigo cinema à venda na Rua Minas Gerais, 708, em Conchas. O terreno tem cerca de 554 m² e a área construída cerca de 407 m², sendo aproximadamente 98 m² de mezaninos e 294 m² no térreo. Valor: R$ 900.000."
-      },
-      "yamine": {
-        titulo: "Casa na Rua Yamine",
-        operacao: "Comprar",
-        tipo: "Casa",
-        cidade: "Conchas",
-        preco: "R$ 350.000",
-        codigo: "04",
-        endereco: "Rua Yamine - Conchas - SP",
-        caracteristicas: ["3 quartos", "1 suíte", "Sala", "Cozinha", "Lavanderia", "Escritório", "Churrasqueira", "Piscina"],
-        imagens: [
-          { src: "assets/venda/imovel_4/fachada_imovel_4.jpg", alt: "Fachada da casa à venda na Rua Yamine, Conchas" },
-          { src: "assets/venda/imovel_4/606f5fdc-f202-4a88-9019-38bfe99892bd.jpg", alt: "Foto da casa à venda na Rua Yamine, Conchas" },
-          { src: "assets/venda/imovel_4/a3617f5d-ab5a-400b-b2c6-88e5001afb30.jpg", alt: "Foto da casa à venda na Rua Yamine, Conchas" },
-          { src: "assets/venda/imovel_4/b46a506c-95e9-42d1-99a5-a673181dfa03.jpg", alt: "Foto da casa à venda na Rua Yamine, Conchas" },
-          { src: "assets/venda/imovel_4/e0ee8cfe-2cd3-4d77-8c72-1c23bcfdc98d.jpg", alt: "Foto da casa à venda na Rua Yamine, Conchas" }
-        ],
-        descricao: "Casa à venda na Rua Yamine, em Conchas, próximo à YD. Tem sala, cozinha, 3 quartos sendo 1 suíte, lavanderia, escritório, churrasqueira e piscina. Valor: R$ 350.000."
-      },
-      "pernambuco": {
-        titulo: "Casa no Centro",
-        operacao: "Comprar",
-        tipo: "Casa",
-        cidade: "Conchas",
-        preco: "R$ 540.000",
-        codigo: "05",
-        endereco: "Rua Pernambuco, 389 - Centro, Conchas - SP",
-        caracteristicas: ["3 quartos", "1 suíte", "1 banheiro", "Sala", "Cozinha", "Lavanderia", "Quintal"],
-        imagens: [
-          { src: "assets/venda/imovel_5/fachada_imovel_5.jpg", alt: "Fachada da casa à venda na Rua Pernambuco, 389, Centro, Conchas" },
-          { src: "assets/venda/imovel_5/01c58fa3-6020-4928-b4ee-8c7832bc32ea.jpg", alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas" },
-          { src: "assets/venda/imovel_5/238c5c11-5eda-477e-9ddb-e79697def32d.jpg", alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas" },
-          { src: "assets/venda/imovel_5/265fab93-7787-48ce-b11d-c94cb8b634be.jpg", alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas" },
-          { src: "assets/venda/imovel_5/3618adeb-2dea-4236-9927-f0ddacd88f01.jpg", alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas" },
-          { src: "assets/venda/imovel_5/3f34a70a-3c96-40df-b91d-51ad8e414ebd.jpg", alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas" },
-          { src: "assets/venda/imovel_5/5fe2eab8-3ebd-4e85-b1b9-8a3638ad6e58.jpg", alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas" },
-          { src: "assets/venda/imovel_5/62e469aa-9160-4fa3-b2d3-aa3d772fe866.jpg", alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas" },
-          { src: "assets/venda/imovel_5/806ceec2-4067-4299-a52e-9f92159bdee7.jpg", alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas" },
-          { src: "assets/venda/imovel_5/88a775ce-421d-4b31-b668-125ac4c0efef.jpg", alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas" },
-          { src: "assets/venda/imovel_5/907e50d3-4959-49a4-aa21-0df69965c760.jpg", alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas" },
-          { src: "assets/venda/imovel_5/a8f98977-a638-44f6-a53b-ba60bc9f9548.jpg", alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas" },
-          { src: "assets/venda/imovel_5/c5852e00-f2b0-49b5-a98d-f42b36d91746.jpg", alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas" },
-          { src: "assets/venda/imovel_5/d7ef7fc9-c2a9-4193-9650-06344b1f637d.jpg", alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas" },
-          { src: "assets/venda/imovel_5/06c8ae6a-c99b-4c98-955e-251ff8d7ba06.jpg", alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas" },
-          { src: "assets/venda/imovel_5/0f04d5c3-ca07-47f8-a579-d49aa611e769.jpg", alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas" },
-          { src: "assets/venda/imovel_5/171af88b-2fe0-46d0-80b9-00c9c7c83237.jpg", alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas" },
-          { src: "assets/venda/imovel_5/267a586f-783c-4884-8f90-4a7147b29b15.jpg", alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas" },
-          { src: "assets/venda/imovel_5/32df3157-5e79-4765-8bdd-b7f2604ba0d1.jpg", alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas" },
-          { src: "assets/venda/imovel_5/5b229e21-d3d6-4a3f-9eff-d5c4c529a0ad.jpg", alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas" },
-          { src: "assets/venda/imovel_5/8b800351-ebd6-426c-88c8-9ad75ac3b92d.jpg", alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas" },
-          { src: "assets/venda/imovel_5/b41d27cf-df78-412b-b8f2-ee03a9d36da3.jpg", alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas" },
-          { src: "assets/venda/imovel_5/c2af9527-a1ee-4120-a940-34a4f83daaaf.jpg", alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas" },
-          { src: "assets/venda/imovel_5/c46f572e-bcdc-4d2b-ab0a-5ce548cdb599.jpg", alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas" },
-          { src: "assets/venda/imovel_5/d8f7d0a2-bbd5-4f86-9692-09ae83aa5bef.jpg", alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas" },
-          { src: "assets/venda/imovel_5/e853a2eb-0db4-4489-bc45-5dd1738257d0.jpg", alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas" },
-          { src: "assets/venda/imovel_5/ee3f309f-b2f9-49fa-8cda-4a030bfc99c5.jpg", alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas" },
-          { src: "assets/venda/imovel_5/fca0bb7d-189d-482a-ab2a-952684021d9b.jpg", alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas" }
-        ],
-        descricao: "Casa à venda na Rua Pernambuco, 389, no Centro de Conchas. Tem 3 quartos, sendo 1 suíte, banheiro, sala, cozinha, lavanderia e quintal grande. Valor: R$ 540.000."
-      },
-      "ferrucio": {
-        titulo: "Casa na Rua Ferrúcio Tonolli",
-        operacao: "Comprar",
-        tipo: "Casa",
-        cidade: "Conchas",
-        preco: "R$ 500.000",
-        codigo: "06",
-        endereco: "Rua Ferrúcio Tonolli, 61 - Conchas - SP",
-        caracteristicas: ["3 quartos", "2 banheiros", "Sala", "Cozinha", "Lavanderia", "Quintal", "1 vaga"],
-        imagens: [
-          { src: "assets/venda/imovel_6/fachada_imovel_6.jpg", alt: "Fachada da casa à venda na Rua Ferrúcio Tonolli, 61, Conchas" },
-          { src: "assets/venda/imovel_6/1cfbc78d-a2d8-40e8-9489-73e794643b31.jpg", alt: "Foto da casa à venda na Rua Ferrúcio Tonolli, 61, Conchas" },
-          { src: "assets/venda/imovel_6/22b1ca21-7968-4e53-b1f2-e887ced4a726.jpg", alt: "Foto da casa à venda na Rua Ferrúcio Tonolli, 61, Conchas" },
-          { src: "assets/venda/imovel_6/38847cf5-29c3-42c5-b2fd-371ece0599e5.jpg", alt: "Foto da casa à venda na Rua Ferrúcio Tonolli, 61, Conchas" },
-          { src: "assets/venda/imovel_6/3b34124a-41ae-434c-82f2-a5ffb6ecd46f.jpg", alt: "Foto da casa à venda na Rua Ferrúcio Tonolli, 61, Conchas" },
-          { src: "assets/venda/imovel_6/45af2695-4a34-4fe9-a747-46acd9e78958.jpg", alt: "Foto da casa à venda na Rua Ferrúcio Tonolli, 61, Conchas" },
-          { src: "assets/venda/imovel_6/48995bee-fab3-4add-82c3-6b9d92ec7c21.jpg", alt: "Foto da casa à venda na Rua Ferrúcio Tonolli, 61, Conchas" },
-          { src: "assets/venda/imovel_6/538d9319-7fa0-436a-87f2-82c22500cad2.jpg", alt: "Foto da casa à venda na Rua Ferrúcio Tonolli, 61, Conchas" },
-          { src: "assets/venda/imovel_6/7a697a05-7782-4c96-96dd-f39980fef174.jpg", alt: "Foto da casa à venda na Rua Ferrúcio Tonolli, 61, Conchas" },
-          { src: "assets/venda/imovel_6/80d24ba2-f466-4098-9d88-be48d9975278.jpg", alt: "Foto da casa à venda na Rua Ferrúcio Tonolli, 61, Conchas" },
-          { src: "assets/venda/imovel_6/9760fd26-bba8-4ac2-a0d2-5056d633d19c.jpg", alt: "Foto da casa à venda na Rua Ferrúcio Tonolli, 61, Conchas" },
-          { src: "assets/venda/imovel_6/98598a90-faa2-4af7-9201-992033e67c24.jpg", alt: "Foto da casa à venda na Rua Ferrúcio Tonolli, 61, Conchas" },
-          { src: "assets/venda/imovel_6/9e19caa8-d72c-4f5e-988f-8803c13f3a3e.jpg", alt: "Foto da casa à venda na Rua Ferrúcio Tonolli, 61, Conchas" },
-          { src: "assets/venda/imovel_6/a1f55982-b1af-4478-bdb0-867fcb43dd8c.jpg", alt: "Foto da casa à venda na Rua Ferrúcio Tonolli, 61, Conchas" },
-          { src: "assets/venda/imovel_6/bc4085d5-cd5d-47df-9f15-db5fe861b45c.jpg", alt: "Foto da casa à venda na Rua Ferrúcio Tonolli, 61, Conchas" },
-          { src: "assets/venda/imovel_6/c8634f2c-9400-45ab-949d-9d87e7cdec37.jpg", alt: "Foto da casa à venda na Rua Ferrúcio Tonolli, 61, Conchas" },
-          { src: "assets/venda/imovel_6/e6d204e9-d744-442d-903b-3936d9b5055b.jpg", alt: "Foto da casa à venda na Rua Ferrúcio Tonolli, 61, Conchas" },
-          { src: "assets/venda/imovel_6/fc397c5c-91db-4cb3-91ca-ec03961101ad.jpg", alt: "Foto da casa à venda na Rua Ferrúcio Tonolli, 61, Conchas" }
-        ],
-        descricao: "Casa à venda na Rua Ferrúcio Tonolli, 61, em Conchas. Tem 3 quartos, sala, cozinha, 2 banheiros, lavanderia, quintal e 1 vaga de garagem. Valor: R$ 500.000."
-      },
-      "luiz-del-bem": {
-        titulo: "Lote na Av. Vereador Luiz Del Bem",
-        operacao: "Comprar",
-        tipo: "Terreno",
-        cidade: "Conchas",
-        preco: "R$ 260.000",
-        codigo: "07",
-        endereco: "Av. Vereador Luiz Del Bem - Conchas - SP",
-        caracteristicas: ["12 x 30", "360 m²"],
-        imagens: [
-          { src: "assets/venda/imovel_7/7e83af60-c4da-4adb-b6bb-c46afed74d45.jpg", alt: "Foto do lote à venda na Av. Vereador Luiz Del Bem, Conchas" }
-        ],
-        descricao: "Lote à venda na Av. Vereador Luiz Del Bem, em Conchas. Mede 12 x 30, com 360 m². Valor: R$ 260.000."
+      {
+        src: "assets/venda/01-turmalina/01.jpg",
+        alt: "Foto da casa à venda na Rua Turmalina, 116, Conchas"
       }
-    };
+    ],
+    descricao: "Casa à venda na Rua Turmalina, 116, no Joanin Parise, em Conchas. Tem 2 quartos, sendo um suíte, sala, cozinha, banheiro e 1 vaga de garagem. Há outra casa no fundo. Valor: R$ 650.000."
+  },
+  "minas-750": {
+    titulo: "Casa na Rua Minas Gerais",
+    operacao: "Comprar",
+    tipo: "Casa",
+    cidade: "Conchas",
+    preco: "R$ 700.000",
+    codigo: "02",
+    endereco: "Rua Minas Gerais, 750 - Conchas - SP",
+    caracteristicas: ["2 quartos", "2 banheiros", "Sala", "Cozinha", "Lavanderia", "1 vaga"],
+    imagens: [
+      {
+        src: "assets/venda/02-minas-750/capa.jpg",
+        alt: "Fachada da casa à venda na Rua Minas Gerais, 750, Conchas"
+      },
+      {
+        src: "assets/venda/02-minas-750/01.jpg",
+        alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas"
+      },
+      {
+        src: "assets/venda/02-minas-750/02.jpg",
+        alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas"
+      },
+      {
+        src: "assets/venda/02-minas-750/03.jpg",
+        alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas"
+      },
+      {
+        src: "assets/venda/02-minas-750/04.jpg",
+        alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas"
+      },
+      {
+        src: "assets/venda/02-minas-750/05.jpg",
+        alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas"
+      },
+      {
+        src: "assets/venda/02-minas-750/06.jpg",
+        alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas"
+      },
+      {
+        src: "assets/venda/02-minas-750/07.jpg",
+        alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas"
+      },
+      {
+        src: "assets/venda/02-minas-750/08.jpg",
+        alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas"
+      },
+      {
+        src: "assets/venda/02-minas-750/09.jpg",
+        alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas"
+      },
+      {
+        src: "assets/venda/02-minas-750/10.jpg",
+        alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas"
+      },
+      {
+        src: "assets/venda/02-minas-750/11.jpg",
+        alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas"
+      },
+      {
+        src: "assets/venda/02-minas-750/12.jpg",
+        alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas"
+      },
+      {
+        src: "assets/venda/02-minas-750/13.jpg",
+        alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas"
+      },
+      {
+        src: "assets/venda/02-minas-750/14.jpg",
+        alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas"
+      },
+      {
+        src: "assets/venda/02-minas-750/15.jpg",
+        alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas"
+      },
+      {
+        src: "assets/venda/02-minas-750/16.jpg",
+        alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas"
+      },
+      {
+        src: "assets/venda/02-minas-750/17.jpg",
+        alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas"
+      },
+      {
+        src: "assets/venda/02-minas-750/18.jpg",
+        alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas"
+      },
+      {
+        src: "assets/venda/02-minas-750/19.jpg",
+        alt: "Foto da casa à venda na Rua Minas Gerais, 750, Conchas"
+      }
+    ],
+    descricao: "Casa à venda na Rua Minas Gerais, 750, em Conchas. Tem sala, 2 quartos, 2 banheiros, cozinha, lavanderia e 1 vaga de garagem. Valor: R$ 700.000."
+  },
+  "cinema-minas": {
+    titulo: "Antigo cinema",
+    operacao: "Comprar",
+    tipo: "Comercial",
+    cidade: "Conchas",
+    preco: "R$ 900.000",
+    codigo: "03",
+    endereco: "Rua Minas Gerais, 708 - Conchas - SP",
+    caracteristicas: ["Terreno de 554 m²", "Área construída de 407 m²"],
+    imagens: [
+      {
+        src: "assets/venda/03-cinema-minas/capa.jpg",
+        alt: "Fachada do antigo cinema à venda na Rua Minas Gerais, 708, Conchas"
+      }
+    ],
+    descricao: "Antigo cinema à venda na Rua Minas Gerais, 708, em Conchas. O terreno tem cerca de 554 m² e a área construída cerca de 407 m², sendo aproximadamente 98 m² de mezaninos e 294 m² no térreo. Valor: R$ 900.000."
+  },
+  yamine: {
+    titulo: "Casa na Rua Yamine",
+    operacao: "Comprar",
+    tipo: "Casa",
+    cidade: "Conchas",
+    preco: "R$ 350.000",
+    codigo: "04",
+    endereco: "Rua Yamine - Conchas - SP",
+    caracteristicas: ["3 quartos", "1 suíte", "Sala", "Cozinha", "Lavanderia", "Escritório", "Churrasqueira", "Piscina"],
+    imagens: [
+      {
+        src: "assets/venda/04-yamine/capa.jpg",
+        alt: "Fachada da casa à venda na Rua Yamine, Conchas"
+      },
+      {
+        src: "assets/venda/04-yamine/01.jpg",
+        alt: "Foto da casa à venda na Rua Yamine, Conchas"
+      },
+      {
+        src: "assets/venda/04-yamine/02.jpg",
+        alt: "Foto da casa à venda na Rua Yamine, Conchas"
+      },
+      {
+        src: "assets/venda/04-yamine/03.jpg",
+        alt: "Foto da casa à venda na Rua Yamine, Conchas"
+      },
+      {
+        src: "assets/venda/04-yamine/04.jpg",
+        alt: "Foto da casa à venda na Rua Yamine, Conchas"
+      }
+    ],
+    descricao: "Casa à venda na Rua Yamine, em Conchas, próximo à YD. Tem sala, cozinha, 3 quartos sendo 1 suíte, lavanderia, escritório, churrasqueira e piscina. Valor: R$ 350.000."
+  },
+  pernambuco: {
+    titulo: "Casa no Centro",
+    operacao: "Comprar",
+    tipo: "Casa",
+    cidade: "Conchas",
+    preco: "R$ 540.000",
+    codigo: "05",
+    endereco: "Rua Pernambuco, 389 - Centro, Conchas - SP",
+    caracteristicas: ["3 quartos", "1 suíte", "1 banheiro", "Sala", "Cozinha", "Lavanderia", "Quintal"],
+    imagens: [
+      {
+        src: "assets/venda/05-pernambuco/capa.jpg",
+        alt: "Fachada da casa à venda na Rua Pernambuco, 389, Centro, Conchas"
+      },
+      {
+        src: "assets/venda/05-pernambuco/01.jpg",
+        alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas"
+      },
+      {
+        src: "assets/venda/05-pernambuco/02.jpg",
+        alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas"
+      },
+      {
+        src: "assets/venda/05-pernambuco/03.jpg",
+        alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas"
+      },
+      {
+        src: "assets/venda/05-pernambuco/04.jpg",
+        alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas"
+      },
+      {
+        src: "assets/venda/05-pernambuco/05.jpg",
+        alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas"
+      },
+      {
+        src: "assets/venda/05-pernambuco/06.jpg",
+        alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas"
+      },
+      {
+        src: "assets/venda/05-pernambuco/07.jpg",
+        alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas"
+      },
+      {
+        src: "assets/venda/05-pernambuco/08.jpg",
+        alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas"
+      },
+      {
+        src: "assets/venda/05-pernambuco/09.jpg",
+        alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas"
+      },
+      {
+        src: "assets/venda/05-pernambuco/10.jpg",
+        alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas"
+      },
+      {
+        src: "assets/venda/05-pernambuco/11.jpg",
+        alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas"
+      },
+      {
+        src: "assets/venda/05-pernambuco/12.jpg",
+        alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas"
+      },
+      {
+        src: "assets/venda/05-pernambuco/13.jpg",
+        alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas"
+      },
+      {
+        src: "assets/venda/05-pernambuco/14.jpg",
+        alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas"
+      },
+      {
+        src: "assets/venda/05-pernambuco/15.jpg",
+        alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas"
+      },
+      {
+        src: "assets/venda/05-pernambuco/16.jpg",
+        alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas"
+      },
+      {
+        src: "assets/venda/05-pernambuco/17.jpg",
+        alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas"
+      },
+      {
+        src: "assets/venda/05-pernambuco/18.jpg",
+        alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas"
+      },
+      {
+        src: "assets/venda/05-pernambuco/19.jpg",
+        alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas"
+      },
+      {
+        src: "assets/venda/05-pernambuco/20.jpg",
+        alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas"
+      },
+      {
+        src: "assets/venda/05-pernambuco/21.jpg",
+        alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas"
+      },
+      {
+        src: "assets/venda/05-pernambuco/22.jpg",
+        alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas"
+      },
+      {
+        src: "assets/venda/05-pernambuco/23.jpg",
+        alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas"
+      },
+      {
+        src: "assets/venda/05-pernambuco/24.jpg",
+        alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas"
+      },
+      {
+        src: "assets/venda/05-pernambuco/25.jpg",
+        alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas"
+      },
+      {
+        src: "assets/venda/05-pernambuco/26.jpg",
+        alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas"
+      },
+      {
+        src: "assets/venda/05-pernambuco/27.jpg",
+        alt: "Foto da casa à venda na Rua Pernambuco, 389, Conchas"
+      }
+    ],
+    descricao: "Casa à venda na Rua Pernambuco, 389, no Centro de Conchas. Tem 3 quartos, sendo 1 suíte, banheiro, sala, cozinha, lavanderia e quintal grande. Valor: R$ 540.000."
+  },
+  ferrucio: {
+    titulo: "Casa na Rua Ferrúcio Tonolli",
+    operacao: "Comprar",
+    tipo: "Casa",
+    cidade: "Conchas",
+    preco: "R$ 500.000",
+    codigo: "06",
+    endereco: "Rua Ferrúcio Tonolli, 61 - Conchas - SP",
+    caracteristicas: ["3 quartos", "2 banheiros", "Sala", "Cozinha", "Lavanderia", "Quintal", "1 vaga"],
+    imagens: [
+      {
+        src: "assets/venda/06-ferrucio/capa.jpg",
+        alt: "Fachada da casa à venda na Rua Ferrúcio Tonolli, 61, Conchas"
+      },
+      {
+        src: "assets/venda/06-ferrucio/01.jpg",
+        alt: "Foto da casa à venda na Rua Ferrúcio Tonolli, 61, Conchas"
+      },
+      {
+        src: "assets/venda/06-ferrucio/02.jpg",
+        alt: "Foto da casa à venda na Rua Ferrúcio Tonolli, 61, Conchas"
+      },
+      {
+        src: "assets/venda/06-ferrucio/03.jpg",
+        alt: "Foto da casa à venda na Rua Ferrúcio Tonolli, 61, Conchas"
+      },
+      {
+        src: "assets/venda/06-ferrucio/04.jpg",
+        alt: "Foto da casa à venda na Rua Ferrúcio Tonolli, 61, Conchas"
+      },
+      {
+        src: "assets/venda/06-ferrucio/05.jpg",
+        alt: "Foto da casa à venda na Rua Ferrúcio Tonolli, 61, Conchas"
+      },
+      {
+        src: "assets/venda/06-ferrucio/06.jpg",
+        alt: "Foto da casa à venda na Rua Ferrúcio Tonolli, 61, Conchas"
+      },
+      {
+        src: "assets/venda/06-ferrucio/07.jpg",
+        alt: "Foto da casa à venda na Rua Ferrúcio Tonolli, 61, Conchas"
+      },
+      {
+        src: "assets/venda/06-ferrucio/08.jpg",
+        alt: "Foto da casa à venda na Rua Ferrúcio Tonolli, 61, Conchas"
+      },
+      {
+        src: "assets/venda/06-ferrucio/09.jpg",
+        alt: "Foto da casa à venda na Rua Ferrúcio Tonolli, 61, Conchas"
+      },
+      {
+        src: "assets/venda/06-ferrucio/10.jpg",
+        alt: "Foto da casa à venda na Rua Ferrúcio Tonolli, 61, Conchas"
+      },
+      {
+        src: "assets/venda/06-ferrucio/11.jpg",
+        alt: "Foto da casa à venda na Rua Ferrúcio Tonolli, 61, Conchas"
+      },
+      {
+        src: "assets/venda/06-ferrucio/12.jpg",
+        alt: "Foto da casa à venda na Rua Ferrúcio Tonolli, 61, Conchas"
+      },
+      {
+        src: "assets/venda/06-ferrucio/13.jpg",
+        alt: "Foto da casa à venda na Rua Ferrúcio Tonolli, 61, Conchas"
+      },
+      {
+        src: "assets/venda/06-ferrucio/14.jpg",
+        alt: "Foto da casa à venda na Rua Ferrúcio Tonolli, 61, Conchas"
+      },
+      {
+        src: "assets/venda/06-ferrucio/15.jpg",
+        alt: "Foto da casa à venda na Rua Ferrúcio Tonolli, 61, Conchas"
+      },
+      {
+        src: "assets/venda/06-ferrucio/16.jpg",
+        alt: "Foto da casa à venda na Rua Ferrúcio Tonolli, 61, Conchas"
+      },
+      {
+        src: "assets/venda/06-ferrucio/17.jpg",
+        alt: "Foto da casa à venda na Rua Ferrúcio Tonolli, 61, Conchas"
+      }
+    ],
+    descricao: "Casa à venda na Rua Ferrúcio Tonolli, 61, em Conchas. Tem 3 quartos, sala, cozinha, 2 banheiros, lavanderia, quintal e 1 vaga de garagem. Valor: R$ 500.000."
+  },
+  "luiz-del-bem": {
+    titulo: "Lote na Av. Vereador Luiz Del Bem",
+    operacao: "Comprar",
+    tipo: "Terreno",
+    cidade: "Conchas",
+    preco: "R$ 260.000",
+    codigo: "07",
+    endereco: "Av. Vereador Luiz Del Bem - Conchas - SP",
+    caracteristicas: ["12 x 30", "360 m²"],
+    imagens: [
+      {
+        src: "assets/venda/07-luiz-del-bem/capa.jpg",
+        alt: "Foto do lote à venda na Av. Vereador Luiz Del Bem, Conchas"
+      }
+    ],
+    descricao: "Lote à venda na Av. Vereador Luiz Del Bem, em Conchas. Mede 12 x 30, com 360 m². Valor: R$ 260.000."
+  },
+  topazio: {
+    titulo: "Lote na Rua Topázio",
+    operacao: "Comprar",
+    tipo: "Terreno",
+    cidade: "Conchas",
+    preco: "R$ 130.000",
+    codigo: "08",
+    endereco: "Rua Topázio, 18 - Joanin Parise, Conchas - SP",
+    caracteristicas: ["10 x 26,50", "265 m²"],
+    imagens: [
+      {
+        src: "assets/venda/08-topazio/capa.jpg",
+        alt: "Entrada do lote à venda na Rua Topázio, 18, Joanin Parise, Conchas"
+      },
+      {
+        src: "assets/venda/08-topazio/01.jpg",
+        alt: "Foto do lote à venda na Rua Topázio, 18, Conchas"
+      }
+    ],
+    descricao: "Lote à venda na Rua Topázio, 18, no Joanin Parise, em Conchas. Mede 10,00 x 26,50, com área de 265 m². Aceita proposta. Valor: R$ 130.000."
+  },
+  igualdade: {
+    titulo: "Lote na Rua da Igualdade",
+    operacao: "Comprar",
+    tipo: "Terreno",
+    cidade: "Conchas",
+    preco: "R$ 130.000",
+    codigo: "10",
+    endereco: "Rua da Igualdade - Villa Mococa, Conchas - SP",
+    caracteristicas: ["152,60 m²"],
+    imagens: [
+      {
+        src: "assets/venda/10-igualdade/capa.jpg",
+        alt: "Foto do lote à venda na Rua da Igualdade, Villa Mococa, Conchas"
+      },
+      {
+        src: "assets/venda/10-igualdade/01.jpg",
+        alt: "Foto do lote à venda na Rua da Igualdade, Conchas"
+      }
+    ],
+    descricao: "Lote à venda na Rua da Igualdade, bairro Villa Mococa, em Conchas. Área de 152,60 m². Aceita proposta. Valor: R$ 130.000."
+  },
+  "santa-rita": {
+    titulo: "Barracão no Santa Rita",
+    operacao: "Comprar",
+    tipo: "Comercial",
+    cidade: "Conchas",
+    preco: "",
+    codigo: "11",
+    endereco: "Rua Letícia Pastina Pinfilidi, 41 - Santa Rita, Conchas - SP",
+    caracteristicas: ["Lote 10 x 30", "Terreno 248,38 m²", "Área construída 223,88 m²"],
+    imagens: [
+      {
+        src: "assets/venda/11-santa-rita/capa.jpg",
+        alt: "Fachada do barracão à venda no Santa Rita, Conchas"
+      },
+      {
+        src: "assets/venda/11-santa-rita/01.jpg",
+        alt: "Foto do barracão à venda no Santa Rita, Conchas"
+      },
+      {
+        src: "assets/venda/11-santa-rita/02.jpg",
+        alt: "Foto do barracão à venda no Santa Rita, Conchas"
+      },
+      {
+        src: "assets/venda/11-santa-rita/03.jpg",
+        alt: "Foto do barracão à venda no Santa Rita, Conchas"
+      },
+      {
+        src: "assets/venda/11-santa-rita/04.jpg",
+        alt: "Foto do barracão à venda no Santa Rita, Conchas"
+      },
+      {
+        src: "assets/venda/11-santa-rita/05.jpg",
+        alt: "Foto do barracão à venda no Santa Rita, Conchas"
+      },
+      {
+        src: "assets/venda/11-santa-rita/06.jpg",
+        alt: "Foto do barracão à venda no Santa Rita, Conchas"
+      },
+      {
+        src: "assets/venda/11-santa-rita/07.jpg",
+        alt: "Foto do barracão à venda no Santa Rita, Conchas"
+      },
+      {
+        src: "assets/venda/11-santa-rita/08.jpg",
+        alt: "Foto do barracão à venda no Santa Rita, Conchas"
+      },
+      {
+        src: "assets/venda/11-santa-rita/09.jpg",
+        alt: "Foto do barracão à venda no Santa Rita, Conchas"
+      },
+      {
+        src: "assets/venda/11-santa-rita/10.jpg",
+        alt: "Foto do barracão à venda no Santa Rita, Conchas"
+      },
+      {
+        src: "assets/venda/11-santa-rita/11.jpg",
+        alt: "Foto do barracão à venda no Santa Rita, Conchas"
+      },
+      {
+        src: "assets/venda/11-santa-rita/12.jpg",
+        alt: "Foto do barracão à venda no Santa Rita, Conchas"
+      },
+      {
+        src: "assets/venda/11-santa-rita/13.jpg",
+        alt: "Foto do barracão à venda no Santa Rita, Conchas"
+      },
+      {
+        src: "assets/venda/11-santa-rita/14.jpg",
+        alt: "Foto do barracão à venda no Santa Rita, Conchas"
+      },
+      {
+        src: "assets/venda/11-santa-rita/15.jpg",
+        alt: "Foto do barracão à venda no Santa Rita, Conchas"
+      },
+      {
+        src: "assets/venda/11-santa-rita/16.jpg",
+        alt: "Foto do barracão à venda no Santa Rita, Conchas"
+      },
+      {
+        src: "assets/venda/11-santa-rita/17.jpg",
+        alt: "Foto do barracão à venda no Santa Rita, Conchas"
+      },
+      {
+        src: "assets/venda/11-santa-rita/18.jpg",
+        alt: "Foto do barracão à venda no Santa Rita, Conchas"
+      }
+    ],
+    descricao: "Barracão à venda no bairro Santa Rita, em Conchas, na Rua Letícia Pastina Pinfilidi, 41. Terreno de 248,38 m², área construída de 223,88 m², lote 10 x 30. Mais informações no escritório. Valor sob consulta."
+  },
+  "manoel-fescina": {
+    titulo: "Casa na Rua Vereador Manoel Fescina",
+    operacao: "Alugar",
+    tipo: "Casa",
+    cidade: "Conchas",
+    preco: "R$ 2.700",
+    codigo: "09",
+    endereco: "Rua Vereador Manoel Fescina, 115 - Conchas - SP",
+    caracteristicas: [
+      "4 quartos",
+      "2 suítes com closet",
+      "Banheiro social",
+      "Sala",
+      "Corredor central",
+      "Cozinha 100 m²",
+      "Lavanderia",
+      "Despensa",
+      "Churrasqueira",
+      "Canil",
+      "Garagem coberta 4 vagas",
+      "Garagem descoberta ~20 vagas",
+      "Galpão 120 m² nos fundos",
+      "Portão automático"
+    ],
+    imagens: [
+      { src: "assets/aluguel/09-manoel-fescina/capa.png", alt: "Fachada da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/01.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/02.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/03.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/04.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/05.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/06.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/07.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/08.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/09.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/10.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/11.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/12.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/13.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/14.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/15.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/16.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/17.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/18.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/19.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/20.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/21.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/22.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/23.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/24.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/25.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/26.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/27.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/28.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/29.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/30.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/31.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/32.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/33.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/34.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/35.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/36.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/37.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/38.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/39.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/40.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/41.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/42.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/43.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" },
+      { src: "assets/aluguel/09-manoel-fescina/44.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" }
+    ],
+    descricao: "Casa para alugar na Rua Vereador Manoel Fescina, 115, em Conchas. Tem 4 quartos sendo 2 suítes com closet, sala, corredor central, banheiro social, cozinha de cerca de 100 m², lavanderia, despensa com armários em tijolos, área externa com churrasqueira e canil, garagem coberta para 4 carros e descoberta para cerca de 20 carros, galpão de 120 m² nos fundos e portão automático. Valor: R$ 2.700, já incluso o IPTU."
+  }
+};

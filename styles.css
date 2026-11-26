@@ -948,17 +948,6 @@ a:focus-visible {
   align-items: start;
 }
 
-.sobre .olho--espaco {
-  margin-top: 4.5rem;
-}
-
-.sobre__fora {
-  margin: 0.6rem 0 0;
-  color: var(--cinza-escuro);
-  font-size: 1.05rem;
-  font-weight: 500;
-}
-
 .sobre h2 {
   margin-top: 0;
 }

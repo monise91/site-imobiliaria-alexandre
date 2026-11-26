@@ -6,7 +6,7 @@ import { CrmMini } from "./CrmMini";
 import { htmlParaReact } from "./html";
 
 function linkZap(texto) {
-  return "https://wa.me/5514981066430?text=" + encodeURIComponent(texto);
+  return "https://wa.me/5514981066430?text=Ol%C3%A1%2C%20vim%20do%20site.%20Quero%20falar%20com%20o%20corretor." + encodeURIComponent(texto);
 }
 
 function IconeWhats() {
@@ -22,7 +22,7 @@ export function Layout({ children, classeCorpo = "", zap, ocultarZapNoHero = fal
   const [menuAberto, setMenuAberto] = useState(false);
   const [zapOculto, setZapOculto] = useState(ocultarZapNoHero);
   const rodape = useMemo(() => htmlParaReact(rodapeHtml), []);
-  const textoZap = zap || "Olá, quero falar com o corretor.";
+  const textoZap = zap || "Olá, vim do site. Quero falar com o corretor.";
   const hrefZap = linkZap(textoZap);
 
   useEffect(() => {
@@ -154,7 +154,7 @@ export function Layout({ children, classeCorpo = "", zap, ocultarZapNoHero = fal
           <div className="gaveta__grupo">
             <p>Contato</p>
             <a href="tel:+5514981066430">(14) 98106-6430</a>
-            <a className="zap" href={linkZap("Olá, quero falar com o corretor.")} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a className="zap" href={linkZap("Olá, vim do site. Quero falar com o corretor.")} target="_blank" rel="noopener noreferrer">WhatsApp</a>
             <a href="https://www.google.com/maps/search/?api=1&query=Rua+S%C3%A3o+Paulo%2C+309+-+Centro%2C+Conchas+-+SP" target="_blank" rel="noopener noreferrer">Rua São Paulo, 309 - Centro, Conchas - SP</a>
           </div>
         </div>
