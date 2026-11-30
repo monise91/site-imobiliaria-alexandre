@@ -114,7 +114,7 @@ export const imoveis = {
     descricao: "Casa à venda na Rua Minas Gerais, 750, em Conchas. Tem sala, 2 quartos, 2 banheiros, cozinha, lavanderia e 1 vaga de garagem. Valor: R$ 700.000."
   },
   "cinema-minas": {
-    titulo: "Antigo cinema",
+    titulo: "Prédio",
     operacao: "Comprar",
     tipo: "Comercial",
     cidade: "Conchas",
@@ -125,10 +125,10 @@ export const imoveis = {
     imagens: [
       {
         src: "assets/venda/03-cinema-minas/capa.jpg",
-        alt: "Fachada do prédio do antigo cinema à venda na Rua Minas Gerais, 708, Conchas"
+        alt: "Fachada do prédio à venda na Rua Minas Gerais, 708, Conchas"
       }
     ],
-    descricao: "Prédio do antigo cinema à venda na Rua Minas Gerais, 708, em Conchas. O terreno tem cerca de 554 m² e a área construída cerca de 407 m², sendo aproximadamente 98 m² de mezaninos e 294 m² no térreo. Valor: R$ 750.000."
+    descricao: "Prédio à venda na Rua Minas Gerais, 708, em Conchas. O terreno tem cerca de 554 m² e a área construída cerca de 407 m², sendo aproximadamente 98 m² de mezaninos e 294 m² no térreo. Valor: R$ 750.000."
   },
   yamine: {
     titulo: "Casa na Rua Yamine",
