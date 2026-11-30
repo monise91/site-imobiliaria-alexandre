@@ -118,17 +118,17 @@ export const imoveis = {
     operacao: "Comprar",
     tipo: "Comercial",
     cidade: "Conchas",
-    preco: "R$ 900.000",
+    preco: "R$ 750.000",
     codigo: "03",
     endereco: "Rua Minas Gerais, 708 - Conchas - SP",
-    caracteristicas: ["Terreno de 554 m²", "Área construída de 407 m²"],
+    caracteristicas: ["Prédio", "Terreno de 554 m²", "Área construída de 407 m²"],
     imagens: [
       {
         src: "assets/venda/03-cinema-minas/capa.jpg",
-        alt: "Fachada do antigo cinema à venda na Rua Minas Gerais, 708, Conchas"
+        alt: "Fachada do prédio do antigo cinema à venda na Rua Minas Gerais, 708, Conchas"
       }
     ],
-    descricao: "Antigo cinema à venda na Rua Minas Gerais, 708, em Conchas. O terreno tem cerca de 554 m² e a área construída cerca de 407 m², sendo aproximadamente 98 m² de mezaninos e 294 m² no térreo. Valor: R$ 900.000."
+    descricao: "Prédio do antigo cinema à venda na Rua Minas Gerais, 708, em Conchas. O terreno tem cerca de 554 m² e a área construída cerca de 407 m², sendo aproximadamente 98 m² de mezaninos e 294 m² no térreo. Valor: R$ 750.000."
   },
   yamine: {
     titulo: "Casa na Rua Yamine",
@@ -422,12 +422,8 @@ export const imoveis = {
     caracteristicas: ["152,60 m²"],
     imagens: [
       {
-        src: "assets/venda/10-igualdade/capa.jpg",
+        src: "assets/venda/10-igualdade/capa.png",
         alt: "Foto do lote à venda na Rua da Igualdade, Villa Mococa, Conchas"
-      },
-      {
-        src: "assets/venda/10-igualdade/01.jpg",
-        alt: "Foto do lote à venda na Rua da Igualdade, Conchas"
       }
     ],
     descricao: "Lote à venda na Rua da Igualdade, bairro Villa Mococa, em Conchas. Área de 152,60 m². Aceita proposta. Valor: R$ 130.000."
