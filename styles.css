@@ -1457,6 +1457,10 @@ a:focus-visible {
   height: 460px;
 }
 
+.mosaico--unica {
+  height: min(70vh, 640px);
+}
+
 .mosaico__principal img.galeria__destaque,
 .mosaico__lado .foto > img {
   position: absolute;
@@ -1464,6 +1468,12 @@ a:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* Foto única: mostra a imagem inteira, sem cortar */
+.mosaico--unica .mosaico__principal img.galeria__destaque {
+  object-fit: contain;
+  background: #1a2336;
 }
 
 .mosaico__lado {
@@ -3743,6 +3753,14 @@ body.crm-mini-aberto {
 
   .mosaico__principal {
     height: 240px;
+  }
+
+  .mosaico--unica {
+    height: auto;
+  }
+
+  .mosaico--unica .mosaico__principal {
+    height: min(70vh, 520px);
   }
 
   .ficha__mapa iframe {

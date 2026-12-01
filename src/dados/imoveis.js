@@ -7,7 +7,7 @@ export const imoveis = {
     preco: "R$ 650.000",
     codigo: "01",
     endereco: "Rua Turmalina, 116 - Joanin Parise, Conchas - SP",
-    caracteristicas: ["2 quartos", "1 suíte", "1 banheiro", "Sala", "Cozinha", "1 vaga", "Casa no fundo"],
+    caracteristicas: ["2 quartos", "1 suíte", "1 banheiro", "Sala", "Cozinha", "1 vaga", "Edícula nos fundos"],
     imagens: [
       {
         src: "assets/venda/01-turmalina/capa.jpg",
@@ -15,10 +15,46 @@ export const imoveis = {
       },
       {
         src: "assets/venda/01-turmalina/01.jpg",
-        alt: "Foto da casa à venda na Rua Turmalina, 116, Conchas"
+        alt: "Frente da casa à venda na Rua Turmalina, 116, Conchas"
+      },
+      {
+        src: "assets/venda/01-turmalina/02.jpg",
+        alt: "Área externa da casa à venda na Rua Turmalina, 116, Conchas"
+      },
+      {
+        src: "assets/venda/01-turmalina/03.jpg",
+        alt: "Garagem da casa à venda na Rua Turmalina, 116, Conchas"
+      },
+      {
+        src: "assets/venda/01-turmalina/04.jpg",
+        alt: "Corredor lateral da casa à venda na Rua Turmalina, 116, Conchas"
+      },
+      {
+        src: "assets/venda/01-turmalina/05.jpg",
+        alt: "Lateral e fundos da casa à venda na Rua Turmalina, 116, Conchas"
+      },
+      {
+        src: "assets/venda/01-turmalina/06.jpg",
+        alt: "Muro dos fundos da casa à venda na Rua Turmalina, 116, Conchas"
+      },
+      {
+        src: "assets/venda/01-turmalina/07.jpg",
+        alt: "Corredor interno da casa à venda na Rua Turmalina, 116, Conchas"
+      },
+      {
+        src: "assets/venda/01-turmalina/08.jpg",
+        alt: "Área de serviço da casa à venda na Rua Turmalina, 116, Conchas"
+      },
+      {
+        src: "assets/venda/01-turmalina/09.jpg",
+        alt: "Edícula nos fundos da casa à venda na Rua Turmalina, 116, Conchas"
+      },
+      {
+        src: "assets/venda/01-turmalina/10.jpg",
+        alt: "Banheiro da casa à venda na Rua Turmalina, 116, Conchas"
       }
     ],
-    descricao: "Casa à venda na Rua Turmalina, 116, no Joanin Parise, em Conchas. Tem 2 quartos, sendo um suíte, sala, cozinha, banheiro e 1 vaga de garagem. Há outra casa no fundo. Valor: R$ 650.000."
+    descricao: "Casa à venda na Rua Turmalina, 116, no Joanin Parise, em Conchas. Tem 2 quartos, sendo um suíte, sala, cozinha, banheiro e 1 vaga de garagem. Edícula nos fundos. Valor: R$ 650.000."
   },
   "minas-750": {
     titulo: "Casa na Rua Minas Gerais",
@@ -381,14 +417,14 @@ export const imoveis = {
     preco: "R$ 260.000",
     codigo: "07",
     endereco: "Av. Vereador Luiz Del Bem - Conchas - SP",
-    caracteristicas: ["12 x 30", "360 m²"],
+    caracteristicas: ["12 x 30", "360 m²", "Construção no fundo"],
     imagens: [
       {
         src: "assets/venda/07-luiz-del-bem/capa.jpg",
         alt: "Foto do lote à venda na Av. Vereador Luiz Del Bem, Conchas"
       }
     ],
-    descricao: "Lote à venda na Av. Vereador Luiz Del Bem, em Conchas. Mede 12 x 30, com 360 m². Valor: R$ 260.000."
+    descricao: "Lote à venda na Av. Vereador Luiz Del Bem, em Conchas. Mede 12 x 30, com 360 m². Construção no fundo. Valor: R$ 260.000."
   },
   topazio: {
     titulo: "Lote na Rua Topázio",
