@@ -10,7 +10,7 @@ export const imoveis = {
     caracteristicas: ["2 quartos", "1 suíte", "1 banheiro", "Sala", "Cozinha", "1 vaga", "Edícula nos fundos"],
     imagens: [
       {
-        src: "assets/venda/01-turmalina/capa.jpg",
+        src: "assets/venda/01-turmalina/capa-v2.jpg",
         alt: "Fachada da casa à venda na Rua Turmalina, 116, Joanin Parise, Conchas"
       },
       {
