@@ -1,0 +1,24 @@
+---
+description: Código único do imóvel (NN) em todo o escritório
+alwaysApply: true
+---
+
+# Código do imóvel (NN)
+
+O **código é único no escritório**, não por operação. Venda, aluguel e arquivo compartilham a mesma numeração (`01`…`12`…).
+
+## Ao cadastrar imóvel novo
+
+1. Rodar **`npm run conferir-imoveis`** ou **`npm run conferir-imoveis -- --proximo`** para ver o próximo livre (ex.: `13`).
+2. Usar **esse** número em tudo:
+   - pasta `assets/venda/NN-slug` ou `assets/aluguel/NN-slug`
+   - `codigo: "NN"` em `src/dados/imoveis.js`
+   - card: `data-codigo="NN"`, selo `Cód. NN`, `data-busca` começando com `NN`
+3. Rodar **`npm run conferir-imoveis`** de novo — o `npm run build` já chama isso; se duplicar código ou pasta errada, o build **falha**.
+
+## Não fazer
+
+- Reutilizar código de outro imóvel (mesmo que um esteja alugado/vendido e fora da vitrine).
+- Pasta `10-slug` com `codigo: "12"` (ou o inverso).
+
+Imóvel fora da vitrine (`disponivel: false`) **mantém** o código no `imoveis.js`; só não entra card novo com o mesmo número.
