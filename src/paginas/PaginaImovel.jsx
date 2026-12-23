@@ -8,7 +8,11 @@ import { Seo } from "../Seo";
 const destinos = {
   comprar: { href: "/comprar", frase: "Veja outros imóveis à venda" },
   alugar: { href: "/alugar", frase: "Veja outros imóveis para alugar" },
-  permuta: { href: "/permuta", frase: "Veja outros imóveis para permuta" }
+  permuta: { href: "/permuta", frase: "Veja outros imóveis para permuta" },
+  "comprar e alugar": {
+    href: "/comprar",
+    frase: "Veja imóveis à venda ou para alugar"
+  }
 };
 
 function Foto({ foto, onClick, className }) {

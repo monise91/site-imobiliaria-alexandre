@@ -113,6 +113,14 @@ for (const [cod, { id, reg }] of porCodigo) {
   if (op === "Comprar" && !paginas.includes("comprar.html")) {
     falha(`${id} (cod ${cod}): falta card em comprar.html.`);
   }
+  if (op === "Comprar e alugar") {
+    if (!paginas.includes("alugar.html")) {
+      falha(`${id} (cod ${cod}): falta card em alugar.html.`);
+    }
+    if (!paginas.includes("comprar.html")) {
+      falha(`${id} (cod ${cod}): falta card em comprar.html.`);
+    }
+  }
 }
 
 console.log("Códigos em uso:", usados.map((n) => String(n).padStart(2, "0")).join(", "));

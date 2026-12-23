@@ -681,5 +681,37 @@ export const imoveis = {
       { src: "assets/aluguel/12-minas-1434/29.jpg", alt: "Foto da casa para alugar na Rua Minas Gerais, 1434, Conchas" }
     ],
     descricao: "Casa para alugar na Rua Minas Gerais, 1434, em Conchas. Tem 1 quarto, sala e cozinha conjugadas, 1 banheiro e lavanderia. Não tem garagem. Valor: R$ 800, mais IPTU."
+  },
+  "afonso-athanazio": {
+    titulo: "Casa na Rua Afonso Athanazio",
+    operacao: "Comprar e alugar",
+    tipo: "Casa",
+    cidade: "Conchas",
+    preco: "Aluguel R$ 1.700 · Venda sob consulta",
+    codigo: "13",
+    endereco: "Rua Afonso Athanazio, 262 - Conchas - SP",
+    caracteristicas: [
+      "3 quartos (1 suíte)",
+      "Sala",
+      "Cozinha",
+      "2 banheiros",
+      "Lavanderia",
+      "Piscina",
+      "Quintal",
+      "Garagem"
+    ],
+    imagens: [
+      { src: "assets/venda/13-afonso-athanazio/capa.jpg", alt: "Fachada da casa na Rua Afonso Athanazio, 262, Conchas" },
+      { src: "assets/venda/13-afonso-athanazio/01.jpg", alt: "Foto da casa na Rua Afonso Athanazio, 262, Conchas" },
+      { src: "assets/venda/13-afonso-athanazio/02.jpg", alt: "Foto da casa na Rua Afonso Athanazio, 262, Conchas" },
+      { src: "assets/venda/13-afonso-athanazio/03.jpg", alt: "Foto da casa na Rua Afonso Athanazio, 262, Conchas" },
+      { src: "assets/venda/13-afonso-athanazio/04.jpg", alt: "Foto da casa na Rua Afonso Athanazio, 262, Conchas" },
+      { src: "assets/venda/13-afonso-athanazio/05.jpg", alt: "Foto da casa na Rua Afonso Athanazio, 262, Conchas" },
+      { src: "assets/venda/13-afonso-athanazio/06.jpg", alt: "Foto da casa na Rua Afonso Athanazio, 262, Conchas" },
+      { src: "assets/venda/13-afonso-athanazio/07.jpg", alt: "Foto da casa na Rua Afonso Athanazio, 262, Conchas" },
+      { src: "assets/venda/13-afonso-athanazio/08.jpg", alt: "Foto da casa na Rua Afonso Athanazio, 262, Conchas" }
+    ],
+    descricao:
+      "Casa para venda e para alugar na Rua Afonso Athanazio, 262, em Conchas. São 3 quartos sendo 1 suíte, sala, cozinha, 2 banheiros, lavanderia, piscina, quintal e garagem. Aluguel: R$ 1.700. Sobre a venda, converse diretamente com a imobiliária. Valor sob consulta."
   }
 };
