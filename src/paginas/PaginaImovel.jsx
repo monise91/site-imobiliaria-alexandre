@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { imoveis, imovelNaVitrine } from "../dados/imoveis";
+import { jsonLdImovel, SITE_URL } from "../seoDados";
 import { Layout } from "../Layout";
 import { Seo } from "../Seo";
 
@@ -66,7 +67,17 @@ export function PaginaImovel() {
 
   return (
     <Layout classeCorpo="pagina-imovel" zap="Olá, vim do site. Quero falar com o corretor.">
-      <Seo titulo={imovel.titulo + " em " + imovel.cidade + " · José Amim Alexandre"} descricao={resumo} />
+      <Seo
+        titulo={imovel.titulo + " em " + imovel.cidade + " · José Amim Alexandre"}
+        descricao={resumo}
+        imagem={(imovel.imagens[0] || {}).src}
+        tipoOg="article"
+        jsonLdExtra={jsonLdImovel(
+          imovel,
+          id,
+          `${SITE_URL}/imovel?id=${encodeURIComponent(id)}`
+        )}
+      />
       <main className="ficha" id="ficha">
         <Link className="voltar" to="/">Voltar à página inicial</Link>
         <div className="ficha__cabeca">

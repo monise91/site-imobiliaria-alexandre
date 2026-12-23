@@ -2,6 +2,7 @@ import { cpSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { execSync } from "node:child_process";
 
 export default defineConfig({
   plugins: [
@@ -18,6 +19,7 @@ export default defineConfig({
         });
         const config = resolve("crm/config.php");
         if (existsSync(config)) cpSync(config, resolve(destino, "config.php"));
+        execSync("node scripts/gerar-sitemap.mjs", { cwd: resolve("."), stdio: "inherit" });
       }
     }
   ],

@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "vite",
     "conferir-imoveis": "node scripts/conferir-imoveis.mjs",
-    "build": "npm run conferir-imoveis && vite build",
+    "gerar-sitemap": "node scripts/gerar-sitemap.mjs",
+    "build": "npm run conferir-imoveis && npm run gerar-sitemap && vite build",
     "preview": "vite preview",
     "slides-tv": "node scripts/slides-tv.mjs"
   },

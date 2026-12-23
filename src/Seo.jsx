@@ -1,15 +1,78 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
+import { useLocation } from "react-router-dom";
+import { jsonLdCorretor, SITE_URL, urlAbsoluta } from "./seoDados";
 
-export function Seo({ titulo, descricao }) {
+function upsertMeta(attr, key, content) {
+  let el = document.querySelector(`meta[${attr}="${key}"]`);
+  if (!el) {
+    el = document.createElement("meta");
+    el.setAttribute(attr, key);
+    document.head.appendChild(el);
+  }
+  el.content = content;
+}
+
+function upsertLink(rel, href) {
+  let el = document.querySelector(`link[rel="${rel}"]`);
+  if (!el) {
+    el = document.createElement("link");
+    el.rel = rel;
+    document.head.appendChild(el);
+  }
+  el.href = href;
+}
+
+function upsertJsonLd(id, data) {
+  let el = document.getElementById(id);
+  if (!el) {
+    el = document.createElement("script");
+    el.type = "application/ld+json";
+    el.id = id;
+    document.head.appendChild(el);
+  }
+  el.textContent = JSON.stringify(data);
+}
+
+function caminhoCanonico(pathname) {
+  if (pathname === "/index.html") return "/";
+  return pathname || "/";
+}
+
+export function Seo({ titulo, descricao, imagem, tipoOg = "website", jsonLdExtra }) {
+  const { pathname, search } = useLocation();
+  const canonico = useMemo(() => {
+    const path = caminhoCanonico(pathname);
+    return `${SITE_URL}${path === "/" ? "" : path}${search}`;
+  }, [pathname, search]);
+
+  const imgAbs = urlAbsoluta(imagem || "assets/logo-marca.png");
+
   useEffect(() => {
     document.title = titulo;
-    let meta = document.querySelector('meta[name="description"]');
-    if (!meta) {
-      meta = document.createElement("meta");
-      meta.name = "description";
-      document.head.appendChild(meta);
+    upsertMeta("name", "description", descricao);
+    upsertLink("canonical", canonico);
+
+    upsertMeta("property", "og:locale", "pt_BR");
+    upsertMeta("property", "og:type", tipoOg);
+    upsertMeta("property", "og:site_name", "José Amim Alexandre");
+    upsertMeta("property", "og:title", titulo);
+    upsertMeta("property", "og:description", descricao);
+    upsertMeta("property", "og:url", canonico);
+    upsertMeta("property", "og:image", imgAbs);
+
+    upsertMeta("name", "twitter:card", "summary_large_image");
+    upsertMeta("name", "twitter:title", titulo);
+    upsertMeta("name", "twitter:description", descricao);
+    upsertMeta("name", "twitter:image", imgAbs);
+
+    upsertJsonLd("dados-corretor", jsonLdCorretor());
+    if (jsonLdExtra) {
+      upsertJsonLd("dados-pagina", jsonLdExtra);
+    } else {
+      const extra = document.getElementById("dados-pagina");
+      if (extra) extra.remove();
     }
-    meta.content = descricao;
-  }, [titulo, descricao]);
+  }, [titulo, descricao, canonico, imgAbs, tipoOg, jsonLdExtra]);
+
   return null;
 }
