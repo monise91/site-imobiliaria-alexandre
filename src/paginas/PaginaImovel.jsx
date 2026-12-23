@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { imoveis } from "../dados/imoveis";
+import { imoveis, imovelNaVitrine } from "../dados/imoveis";
 import { Layout } from "../Layout";
 import { Seo } from "../Seo";
 
@@ -24,7 +24,8 @@ function Foto({ foto, onClick, className }) {
 export function PaginaImovel() {
   const [params] = useSearchParams();
   const id = params.get("id") || "";
-  const imovel = imoveis[id];
+  const registro = imoveis[id];
+  const imovel = imovelNaVitrine(registro) ? registro : undefined;
   const [indice, setIndice] = useState(0);
   const [faixaAberta, setFaixaAberta] = useState(false);
 

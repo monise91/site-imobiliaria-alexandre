@@ -78,13 +78,16 @@ export function filtrarLista(raiz, params) {
   if (resumo) resumo.textContent = rotulos.join(" · ");
 
   const cards = raiz.querySelectorAll(".card");
-  if (!cards.length) return;
+  const vazio = raiz.querySelector("#vazio");
+  if (!cards.length) {
+    if (vazio) vazio.hidden = false;
+    return;
+  }
   let visiveis = 0;
   cards.forEach((card) => {
     const mostra = combina(card);
     card.hidden = !mostra;
     if (mostra) visiveis += 1;
   });
-  const vazio = raiz.querySelector("#vazio");
   if (vazio) vazio.hidden = visiveis > 0;
 }

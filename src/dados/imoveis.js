@@ -1,3 +1,8 @@
+/** Na vitrine do site só entram imóveis com `disponivel !== false`. Fotos e dados ficam aqui para arquivo / TV / realuguel. */
+export function imovelNaVitrine(registro) {
+  return Boolean(registro && registro.disponivel !== false);
+}
+
 export const imoveis = {
   turmalina: {
     titulo: "Casa no Joanin Parise",
@@ -555,6 +560,8 @@ export const imoveis = {
   },
   "manoel-fescina": {
     titulo: "Casa na Rua Vereador Manoel Fescina",
+    disponivel: false,
+    status: "alugado",
     operacao: "Alugar",
     tipo: "Casa",
     cidade: "Conchas",
@@ -625,5 +632,54 @@ export const imoveis = {
       { src: "assets/aluguel/09-manoel-fescina/44.jpg", alt: "Foto da casa para alugar na Rua Vereador Manoel Fescina, 115, Conchas" }
     ],
     descricao: "Casa para alugar na Rua Vereador Manoel Fescina, 115, em Conchas. Tem 4 quartos sendo 2 suítes com closet, sala, corredor central, banheiro social, cozinha de cerca de 100 m², lavanderia, despensa com armários em tijolos, área externa com churrasqueira e canil, garagem coberta para 4 carros e descoberta para cerca de 20 carros, galpão de 120 m² nos fundos e portão automático. Valor: R$ 2.700, já incluso o IPTU."
+  },
+  "minas-1434": {
+    titulo: "Casa na Rua Minas Gerais",
+    operacao: "Alugar",
+    tipo: "Casa",
+    cidade: "Conchas",
+    preco: "R$ 800",
+    codigo: "10",
+    endereco: "Rua Minas Gerais, 1434 - Conchas - SP",
+    caracteristicas: [
+      "1 quarto",
+      "Sala e cozinha conjugadas",
+      "1 banheiro",
+      "Lavanderia",
+      "Sem garagem"
+    ],
+    imagens: [
+      { src: "assets/aluguel/10-minas-1434/capa.jpg", alt: "Fachada da casa para alugar na Rua Minas Gerais, 1434, Conchas" },
+      { src: "assets/aluguel/10-minas-1434/01.jpg", alt: "Foto da casa para alugar na Rua Minas Gerais, 1434, Conchas" },
+      { src: "assets/aluguel/10-minas-1434/02.jpg", alt: "Foto da casa para alugar na Rua Minas Gerais, 1434, Conchas" },
+      { src: "assets/aluguel/10-minas-1434/03.jpg", alt: "Foto da casa para alugar na Rua Minas Gerais, 1434, Conchas" },
+      { src: "assets/aluguel/10-minas-1434/04.jpg", alt: "Foto da casa para alugar na Rua Minas Gerais, 1434, Conchas" },
+      { src: "assets/aluguel/10-minas-1434/05.jpg", alt: "Foto da casa para alugar na Rua Minas Gerais, 1434, Conchas" },
+      { src: "assets/aluguel/10-minas-1434/06.jpg", alt: "Foto da casa para alugar na Rua Minas Gerais, 1434, Conchas" },
+      { src: "assets/aluguel/10-minas-1434/07.jpg", alt: "Foto da casa para alugar na Rua Minas Gerais, 1434, Conchas" },
+      { src: "assets/aluguel/10-minas-1434/08.jpg", alt: "Foto da casa para alugar na Rua Minas Gerais, 1434, Conchas" },
+      { src: "assets/aluguel/10-minas-1434/09.jpg", alt: "Foto da casa para alugar na Rua Minas Gerais, 1434, Conchas" },
+      { src: "assets/aluguel/10-minas-1434/10.jpg", alt: "Foto da casa para alugar na Rua Minas Gerais, 1434, Conchas" },
+      { src: "assets/aluguel/10-minas-1434/11.jpg", alt: "Foto da casa para alugar na Rua Minas Gerais, 1434, Conchas" },
+      { src: "assets/aluguel/10-minas-1434/12.jpg", alt: "Foto da casa para alugar na Rua Minas Gerais, 1434, Conchas" },
+      { src: "assets/aluguel/10-minas-1434/13.jpg", alt: "Foto da casa para alugar na Rua Minas Gerais, 1434, Conchas" },
+      { src: "assets/aluguel/10-minas-1434/14.jpg", alt: "Foto da casa para alugar na Rua Minas Gerais, 1434, Conchas" },
+      { src: "assets/aluguel/10-minas-1434/15.jpg", alt: "Foto da casa para alugar na Rua Minas Gerais, 1434, Conchas" },
+      { src: "assets/aluguel/10-minas-1434/16.jpg", alt: "Foto da casa para alugar na Rua Minas Gerais, 1434, Conchas" },
+      { src: "assets/aluguel/10-minas-1434/17.jpg", alt: "Foto da casa para alugar na Rua Minas Gerais, 1434, Conchas" },
+      { src: "assets/aluguel/10-minas-1434/18.jpg", alt: "Foto da casa para alugar na Rua Minas Gerais, 1434, Conchas" },
+      { src: "assets/aluguel/10-minas-1434/19.jpg", alt: "Foto da casa para alugar na Rua Minas Gerais, 1434, Conchas" },
+      { src: "assets/aluguel/10-minas-1434/20.jpg", alt: "Foto da casa para alugar na Rua Minas Gerais, 1434, Conchas" },
+      { src: "assets/aluguel/10-minas-1434/21.jpg", alt: "Foto da casa para alugar na Rua Minas Gerais, 1434, Conchas" },
+      { src: "assets/aluguel/10-minas-1434/22.jpg", alt: "Foto da casa para alugar na Rua Minas Gerais, 1434, Conchas" },
+      { src: "assets/aluguel/10-minas-1434/23.jpg", alt: "Foto da casa para alugar na Rua Minas Gerais, 1434, Conchas" },
+      { src: "assets/aluguel/10-minas-1434/24.jpg", alt: "Foto da casa para alugar na Rua Minas Gerais, 1434, Conchas" },
+      { src: "assets/aluguel/10-minas-1434/25.jpg", alt: "Foto da casa para alugar na Rua Minas Gerais, 1434, Conchas" },
+      { src: "assets/aluguel/10-minas-1434/26.jpg", alt: "Foto da casa para alugar na Rua Minas Gerais, 1434, Conchas" },
+      { src: "assets/aluguel/10-minas-1434/27.jpg", alt: "Foto da casa para alugar na Rua Minas Gerais, 1434, Conchas" },
+      { src: "assets/aluguel/10-minas-1434/28.jpg", alt: "Foto da casa para alugar na Rua Minas Gerais, 1434, Conchas" },
+      { src: "assets/aluguel/10-minas-1434/29.jpg", alt: "Foto da casa para alugar na Rua Minas Gerais, 1434, Conchas" }
+    ],
+    descricao: "Casa para alugar na Rua Minas Gerais, 1434, em Conchas. Tem 1 quarto, sala e cozinha conjugadas, 1 banheiro e lavanderia. Não tem garagem. Valor: R$ 800, mais IPTU."
   }
 };
