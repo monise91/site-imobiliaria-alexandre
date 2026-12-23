@@ -306,6 +306,28 @@ body.menu-aberto {
   .hero__fundo img {
     animation: none;
   }
+
+  .hero::before {
+    transition: none;
+    background: rgba(12, 18, 48, 0.42);
+  }
+
+  .hero .hero__conteudo .selo-anos,
+  .hero .hero__conteudo h1,
+  .hero .hero__conteudo .apoio,
+  .hero #busca-hero,
+  .hero .hero__conteudo .pills,
+  .hero .hero__conteudo a.zap {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    pointer-events: auto;
+  }
+
+  .hero .hero__a {
+    opacity: 0.24;
+    transition: none;
+  }
 }
 
 .hero__a {
@@ -329,6 +351,21 @@ body.menu-aberto {
   inset: 0;
   background: rgba(12, 18, 48, 0.42);
   pointer-events: none;
+  transition: background-color 1s ease;
+}
+
+/* Entrada do hero: fachada livre, depois textos + busca (classe .hero--pronto via JS) */
+.hero:not(.hero--pronto)::before {
+  background: rgba(12, 18, 48, 0.06);
+}
+
+.hero:not(.hero--pronto) .hero__a {
+  opacity: 0;
+  transition: opacity 1.1s ease 0.45s;
+}
+
+.hero.hero--pronto .hero__a {
+  transition: opacity 1.1s ease 0.45s;
 }
 
 .hero__conteudo {
@@ -340,6 +377,45 @@ body.menu-aberto {
   width: min(1140px, 100%);
   text-align: center;
   transform-origin: top center;
+}
+
+.hero:not(.hero--pronto) .hero__conteudo .selo-anos,
+.hero:not(.hero--pronto) .hero__conteudo h1,
+.hero:not(.hero--pronto) .hero__conteudo .apoio,
+.hero:not(.hero--pronto) #busca-hero,
+.hero:not(.hero--pronto) .hero__conteudo .pills,
+.hero:not(.hero--pronto) .hero__conteudo a.zap {
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+}
+
+.hero.hero--pronto .hero__conteudo .selo-anos,
+.hero.hero--pronto .hero__conteudo h1,
+.hero.hero--pronto .hero__conteudo .apoio {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.75s ease 0.1s,
+    transform 0.75s ease 0.1s;
+}
+
+.hero.hero--pronto #busca-hero {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  transition:
+    opacity 0.85s ease 0.38s,
+    transform 0.85s ease 0.38s;
+}
+
+.hero.hero--pronto .hero__conteudo .pills,
+.hero.hero--pronto .hero__conteudo a.zap {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.7s ease 0.55s,
+    transform 0.7s ease 0.55s;
 }
 
 h1 {

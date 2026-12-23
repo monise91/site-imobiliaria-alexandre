@@ -17,6 +17,38 @@ export function PaginaInicial() {
   }, [navigate]);
 
   useEffect(() => {
+    const hero = ref.current?.querySelector(".hero");
+    if (!hero) return;
+
+    const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let atraso;
+    let fallback;
+
+    function revelar() {
+      hero.classList.add("hero--pronto");
+    }
+
+    if (reduzir.matches) {
+      revelar();
+      return;
+    }
+
+    atraso = window.setTimeout(revelar, 520);
+    fallback = window.setTimeout(revelar, 2500);
+
+    function aoReduzir() {
+      if (reduzir.matches) revelar();
+    }
+    reduzir.addEventListener("change", aoReduzir);
+
+    return () => {
+      window.clearTimeout(atraso);
+      window.clearTimeout(fallback);
+      reduzir.removeEventListener("change", aoReduzir);
+    };
+  }, [conteudo]);
+
+  useEffect(() => {
     const form = ref.current?.querySelector("#busca-hero");
     if (!form) return;
     const chips = form.querySelectorAll("[data-filtro]");
