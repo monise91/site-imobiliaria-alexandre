@@ -145,8 +145,8 @@ export function Layout({ children, classeCorpo = "", zap, ocultarZapNoHero = fal
           </div>
           <div className="gaveta__grupo">
             <p>O escritório</p>
-            <Link to="/#escritorio">Sobre nós</Link>
-            <Link to="/#contato">Contato</Link>
+            <Link to="/sobre">Sobre nós</Link>
+            <Link to="/contato">Contato</Link>
             <Link to="/politica-de-privacidade">Política de privacidade</Link>
             <a href="https://www.instagram.com/joseamimalexandre/" target="_blank" rel="noopener noreferrer">Instagram</a>
             <a href="https://www.facebook.com/jose.amim.alexandre/?locale=pt_BR" target="_blank" rel="noopener noreferrer">Facebook</a>

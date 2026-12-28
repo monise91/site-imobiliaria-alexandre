@@ -13,6 +13,8 @@ const estaticas = [
   { path: "/alugar", priority: "0.9" },
   { path: "/permuta", priority: "0.85" },
   { path: "/anunciar", priority: "0.8" },
+  { path: "/sobre/", priority: "0.5" },
+  { path: "/contato/", priority: "0.55" },
   { path: "/politica-de-privacidade", priority: "0.3" }
 ];
 

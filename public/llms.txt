@@ -9,8 +9,10 @@
 - [Imóveis para alugar](https://www.joseamimalexandre.com.br/alugar)
 - [Permuta](https://www.joseamimalexandre.com.br/permuta)
 - [Anunciar imóvel](https://www.joseamimalexandre.com.br/anunciar)
-- [Sobre / contato](https://www.joseamimalexandre.com.br/#escritorio)
-- [Contato](https://www.joseamimalexandre.com.br/#contato)
+- [Sobre nós](https://www.joseamimalexandre.com.br/sobre/)
+- [Contato](https://www.joseamimalexandre.com.br/contato/)
+- [About](https://www.joseamimalexandre.com.br/about/)
+- [Contact](https://www.joseamimalexandre.com.br/contact/)
 
 ## Legal e dados
 

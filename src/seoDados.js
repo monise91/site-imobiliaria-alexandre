@@ -119,6 +119,13 @@ export function htmlFallbackAgente() {
   return `<main class="agent-static" id="agent-static">
   <h1>Corretor de imóveis em Conchas — José Amim Alexandre</h1>
   <p>Mais de 40 anos no mercado. CRECI 31.552-F. Aluguel, compra, permuta e avaliação de imóveis em Conchas e região.</p>
+  <nav aria-label="Institucional">
+    <ul>
+      <li><a href="${u}/sobre/">Sobre nós</a> (<a href="${u}/about/" rel="about">about</a>)</li>
+      <li><a href="${u}/contato/">Contato</a> (<a href="${u}/contact/" rel="contact">contact</a>)</li>
+      <li><a href="${u}/politica-de-privacidade">Política de privacidade</a></li>
+    </ul>
+  </nav>
   <h2>Imóveis</h2>
   <ul>
     <li><a href="${u}/comprar">Imóveis à venda</a></li>

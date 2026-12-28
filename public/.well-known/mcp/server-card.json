@@ -1,16 +1,43 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
-  "name": "com.br.joseamimalexandre/website",
-  "version": "1.0.0",
-  "title": "José Amim Alexandre",
-  "description": "Vitrine imobiliária em Conchas/SP. Sem transporte MCP; use llms.txt e o sitemap.",
-  "websiteUrl": "https://www.joseamimalexandre.com.br/llms.txt",
-  "_meta": {
-    "com.br.joseamimalexandre/website": {
-      "kind": "static-website",
-      "humanContact": "tel:+5514981066430",
-      "sitemap": "https://www.joseamimalexandre.com.br/sitemap.xml",
-      "markdownHome": "https://www.joseamimalexandre.com.br/index.md"
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "joseamimalexandre-website",
+    "title": "José Amim Alexandre — Imóveis",
+    "version": "1.0.1"
+  },
+  "description": "Recursos estáticos do site imobiliário em Conchas/SP (listagens, sitemap, llms.txt). Sem sessão MCP interativa.",
+  "documentationUrl": "https://www.joseamimalexandre.com.br/llms.txt",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://www.joseamimalexandre.com.br/.well-known/mcp/http.json"
+  },
+  "capabilities": {
+    "tools": { "listChanged": false },
+    "resources": { "subscribe": false, "listChanged": false },
+    "prompts": { "listChanged": false }
+  },
+  "resources": [
+    {
+      "uri": "https://www.joseamimalexandre.com.br/llms.txt",
+      "name": "llms-txt",
+      "description": "Índice e links principais do site",
+      "mimeType": "text/plain"
+    },
+    {
+      "uri": "https://www.joseamimalexandre.com.br/sitemap.xml",
+      "name": "sitemap",
+      "description": "URLs públicas do site",
+      "mimeType": "application/xml"
+    },
+    {
+      "uri": "https://www.joseamimalexandre.com.br/index.md",
+      "name": "home-markdown",
+      "description": "Página inicial em Markdown",
+      "mimeType": "text/markdown"
     }
-  }
+  ],
+  "tools": [],
+  "prompts": []
 }

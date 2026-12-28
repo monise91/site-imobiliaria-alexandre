@@ -1,0 +1,29 @@
+{
+  "discovery": "static-resources-only",
+  "server": "joseamimalexandre-website",
+  "protocolVersion": "2025-06-18",
+  "message": "Este endpoint expõe apenas metadados e URIs de leitura. Não há ferramentas MCP dinâmicas; use os resources listados em server-card.json.",
+  "capabilities": {
+    "tools": { "listChanged": false },
+    "resources": { "subscribe": false, "listChanged": false },
+    "prompts": { "listChanged": false }
+  },
+  "resources": [
+    {
+      "uri": "https://www.joseamimalexandre.com.br/llms.txt",
+      "name": "llms-txt",
+      "mimeType": "text/plain"
+    },
+    {
+      "uri": "https://www.joseamimalexandre.com.br/sitemap.xml",
+      "name": "sitemap",
+      "mimeType": "application/xml"
+    },
+    {
+      "uri": "https://www.joseamimalexandre.com.br/index.md",
+      "name": "home-markdown",
+      "mimeType": "text/markdown"
+    }
+  ],
+  "contact": "tel:+5514981066430"
+}

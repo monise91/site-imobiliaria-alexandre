@@ -5,6 +5,12 @@ RewriteCond %{REQUEST_URI} ^/$
 RewriteCond %{HTTP:Accept} text/markdown [NC]
 RewriteRule ^ index.md [L,T=text/markdown;charset=UTF-8]
 
+# URLs institucionais sem barra final
+RewriteRule ^sobre$ /sobre/ [R=301,L]
+RewriteRule ^contato$ /contato/ [R=301,L]
+RewriteRule ^about$ /about/ [R=301,L]
+RewriteRule ^contact$ /contact/ [R=301,L]
+
 # Arquivos e pastas reais
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
