@@ -20,6 +20,7 @@ export default defineConfig({
         const config = resolve("crm/config.php");
         if (existsSync(config)) cpSync(config, resolve(destino, "config.php"));
         execSync("node scripts/gerar-sitemap.mjs", { cwd: resolve("."), stdio: "inherit" });
+        execSync("node scripts/injetar-agent-ready.mjs", { cwd: resolve("."), stdio: "inherit" });
       }
     }
   ],

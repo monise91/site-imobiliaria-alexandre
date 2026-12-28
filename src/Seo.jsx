@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from "react";
 import { useLocation } from "react-router-dom";
-import { jsonLdCorretor, SITE_URL, urlAbsoluta } from "./seoDados";
+import { jsonLdCorretor, SITE_URL, urlAbsoluta, jsonLdGrafoSite } from "./seoDados";
 
 function upsertMeta(attr, key, content) {
   let el = document.querySelector(`meta[${attr}="${key}"]`);
@@ -65,14 +65,15 @@ export function Seo({ titulo, descricao, imagem, tipoOg = "website", jsonLdExtra
     upsertMeta("name", "twitter:description", descricao);
     upsertMeta("name", "twitter:image", imgAbs);
 
-    upsertJsonLd("dados-corretor", jsonLdCorretor());
-    if (jsonLdExtra) {
-      upsertJsonLd("dados-pagina", jsonLdExtra);
-    } else {
-      const extra = document.getElementById("dados-pagina");
-      if (extra) extra.remove();
+    const path = caminhoCanonico(pathname);
+    const grafoHome = path === "/" && !jsonLdExtra;
+    const ld = jsonLdExtra || (grafoHome ? jsonLdGrafoSite() : jsonLdCorretor());
+    upsertJsonLd("jsonld-site", ld);
+    for (const id of ["dados-corretor", "dados-pagina"]) {
+      const el = document.getElementById(id);
+      if (el) el.remove();
     }
-  }, [titulo, descricao, canonico, imgAbs, tipoOg, jsonLdExtra]);
+  }, [titulo, descricao, canonico, imgAbs, tipoOg, jsonLdExtra, pathname]);
 
   return null;
 }

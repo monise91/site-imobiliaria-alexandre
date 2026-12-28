@@ -1,0 +1,34 @@
+# José Amim Alexandre
+
+> Corretor de imóveis em Conchas, SP (CRECI 31.552-F). Mais de 40 anos no mercado. Aluguel, compra, permuta e avaliação.
+
+## Páginas principais
+
+- [Página inicial](https://www.joseamimalexandre.com.br/)
+- [Imóveis à venda](https://www.joseamimalexandre.com.br/comprar)
+- [Imóveis para alugar](https://www.joseamimalexandre.com.br/alugar)
+- [Permuta](https://www.joseamimalexandre.com.br/permuta)
+- [Anunciar imóvel](https://www.joseamimalexandre.com.br/anunciar)
+- [Sobre / contato](https://www.joseamimalexandre.com.br/#escritorio)
+- [Contato](https://www.joseamimalexandre.com.br/#contato)
+
+## Legal e dados
+
+- [Política de privacidade](https://www.joseamimalexandre.com.br/politica-de-privacidade)
+- [Sitemap XML](https://www.joseamimalexandre.com.br/sitemap.xml)
+- [Versão Markdown da home](https://www.joseamimalexandre.com.br/index.md)
+
+## Contato
+
+- Telefone: [+55 14 98106-6430](tel:+5514981066430)
+- WhatsApp: [wa.me/5514981066430](https://wa.me/5514981066430)
+- Endereço: Rua São Paulo, 309 — Centro, Conchas — SP
+
+## Redes
+
+- [Instagram](https://www.instagram.com/joseamimalexandre/)
+- [Facebook](https://www.facebook.com/jose.amim.alexandre/)
+
+## MCP
+
+Este site é vitrine imobiliária estática. Não há servidor MCP com ferramentas; use o sitemap e as páginas acima.

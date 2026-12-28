@@ -1,5 +1,28 @@
 RewriteEngine On
+
+# Resposta Markdown da home para agentes (Accept: text/markdown)
+RewriteCond %{REQUEST_URI} ^/$
+RewriteCond %{HTTP:Accept} text/markdown [NC]
+RewriteRule ^ index.md [L,T=text/markdown;charset=UTF-8]
+
+# Arquivos e pastas reais
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
-RewriteRule ^ index.html [L]
+
+# Rotas do app React (SPA)
+RewriteRule ^(comprar|alugar|anunciar|permuta|imovel|politica-de-privacidade)(\.html)?$ index.html [L]
+RewriteRule ^$ index.html [L]
+RewriteRule ^index\.html$ - [L]
+
+# URLs inexistentes: 404 real (evita 200 no catch-all)
+RewriteRule . /404.html [L,R=404]
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+  <FilesMatch "^index\.html$">
+    Header set Link "<https://www.joseamimalexandre.com.br/llms.txt>; rel=\"describedby\""
+    Header append Link "<https://www.joseamimalexandre.com.br/index.md>; rel=\"alternate\"; type=\"text/markdown\""
+  </FilesMatch>
+</IfModule>

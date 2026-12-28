@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "com.br.joseamimalexandre/website",
+  "version": "1.0.0",
+  "title": "José Amim Alexandre",
+  "description": "Vitrine imobiliária em Conchas/SP. Sem transporte MCP; use llms.txt e o sitemap.",
+  "websiteUrl": "https://www.joseamimalexandre.com.br/llms.txt",
+  "_meta": {
+    "com.br.joseamimalexandre/website": {
+      "kind": "static-website",
+      "humanContact": "tel:+5514981066430",
+      "sitemap": "https://www.joseamimalexandre.com.br/sitemap.xml",
+      "markdownHome": "https://www.joseamimalexandre.com.br/index.md"
+    }
+  }
+}

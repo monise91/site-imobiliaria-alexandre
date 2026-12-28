@@ -2,4 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /crm/
 
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
 Sitemap: https://www.joseamimalexandre.com.br/sitemap.xml

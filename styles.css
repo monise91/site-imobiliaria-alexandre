@@ -251,6 +251,25 @@ body.menu-aberto {
   }
 }
 
+/* Legível para agentes sem JS; some quando o React monta */
+.agent-static {
+  max-width: 42rem;
+  margin: 1.25rem auto;
+  padding: 0 1rem 2rem;
+  font-family: Roboto, system-ui, sans-serif;
+  line-height: 1.5;
+  color: #1a1714;
+}
+
+.agent-static h1 {
+  font-size: 1.5rem;
+  color: #1a1714;
+}
+
+html.js-enabled .agent-static {
+  display: none;
+}
+
 .hero {
   position: relative;
   display: grid;
