@@ -26,6 +26,16 @@ function crm_agora()
     return $agora->format("Y-m-d H:i:s");
 }
 
+function crm_url_painel($ancora = "")
+{
+    $dir = str_replace("\\", "/", dirname($_SERVER["SCRIPT_NAME"] ?? "/crm"));
+    $url = rtrim($dir, "/") . "/";
+    if ($ancora !== "") {
+        $url .= "#" . $ancora;
+    }
+    return $url;
+}
+
 function crm_pdo()
 {
     $config = crm_config();
@@ -37,4 +47,21 @@ function crm_pdo()
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
     ]);
+}
+
+function crm_coluna_contatos(PDO $pdo, $nome, $definicao)
+{
+    $consulta = $pdo->prepare("SHOW COLUMNS FROM contatos LIKE :nome");
+    $consulta->execute([":nome" => $nome]);
+    if (!$consulta->fetch()) {
+        $pdo->exec("ALTER TABLE contatos ADD COLUMN " . $nome . " " . $definicao);
+    }
+}
+
+function crm_esquema_contatos(PDO $pdo)
+{
+    crm_coluna_contatos($pdo, "tipo", "VARCHAR(20) NOT NULL DEFAULT 'mini' AFTER origem");
+    crm_coluna_contatos($pdo, "imovel_codigo", "VARCHAR(10) NOT NULL DEFAULT '' AFTER detalhes");
+    crm_coluna_contatos($pdo, "imovel_rotulo", "VARCHAR(200) NOT NULL DEFAULT '' AFTER imovel_codigo");
+    crm_coluna_contatos($pdo, "imovel_slug", "VARCHAR(80) NOT NULL DEFAULT '' AFTER imovel_rotulo");
 }

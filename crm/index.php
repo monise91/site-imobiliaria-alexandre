@@ -10,7 +10,7 @@ $erro = "";
 
 function crm_volta($ancora = "")
 {
-    header("Location: index.php" . ($ancora !== "" ? "#" . $ancora : ""));
+    header("Location: " . crm_url_painel($ancora));
     exit;
 }
 
@@ -78,9 +78,10 @@ if ($entrou && $_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["acao"])) {
         if ($novo["nome"] === "" || strlen($novo["nome"]) > 120 || strlen($digitos) < 10 || strlen($digitos) > 13) {
             $erroNovo = "Informe o nome e o telefone com DDD.";
         } else {
+            crm_esquema_contatos($pdo);
             $inserir = $pdo->prepare(
-                "INSERT INTO contatos (criado_em, nome, telefone, origem, assunto, pagina, detalhes)
-                 VALUES (:criado_em, :nome, :telefone, :origem, :assunto, :pagina, :detalhes)"
+                "INSERT INTO contatos (criado_em, nome, telefone, origem, tipo, assunto, pagina, detalhes, imovel_codigo, imovel_rotulo, imovel_slug)
+                 VALUES (:criado_em, :nome, :telefone, :origem, 'manual', :assunto, :pagina, :detalhes, '', '', '')"
             );
             $inserir->execute([
                 ":criado_em" => crm_agora(),
@@ -123,7 +124,11 @@ if ($entrou) {
         if (!$pdo) {
             $avisoBanco = "O banco ainda não está configurado. Crie um banco novo na Hostinger, importe crm/banco.sql e preencha crm/config.php.";
         } else {
-            $consulta = $pdo->query("SELECT id, criado_em, nome, telefone, origem, assunto, pagina, detalhes FROM contatos ORDER BY criado_em DESC, id DESC LIMIT 300");
+            crm_esquema_contatos($pdo);
+            $consulta = $pdo->query(
+                "SELECT id, criado_em, nome, telefone, origem, tipo, assunto, pagina, detalhes, imovel_codigo, imovel_rotulo, imovel_slug
+                 FROM contatos ORDER BY criado_em DESC, id DESC LIMIT 300"
+            );
             $contatos = $consulta->fetchAll();
         }
     } catch (Exception $falha) {
@@ -168,6 +173,66 @@ function crm_whats($telefone)
     }
     return "https://wa.me/" . $digitos;
 }
+
+function crm_rotulo_tipo($tipo)
+{
+    $tipo = (string) $tipo;
+    if ($tipo === "formulario") {
+        return "Formulário no site";
+    }
+    if ($tipo === "mini") {
+        return "Mini cadastro (WhatsApp)";
+    }
+    if ($tipo === "manual") {
+        return "Lançamento manual";
+    }
+    return "";
+}
+
+function crm_link_imovel($slug)
+{
+    $slug = trim((string) $slug);
+    if ($slug === "") {
+        return "";
+    }
+    return "../imovel?id=" . rawurlencode($slug);
+}
+
+function crm_chave_busca($texto)
+{
+    $texto = (string) $texto;
+    if (function_exists("mb_strtolower")) {
+        $texto = mb_strtolower($texto, "UTF-8");
+    } else {
+        $texto = strtolower($texto);
+    }
+    if (function_exists("iconv")) {
+        $sem = @iconv("UTF-8", "ASCII//TRANSLIT//IGNORE", $texto);
+        if ($sem !== false) {
+            $texto = $sem;
+        }
+    }
+    return preg_replace("/\s+/u", " ", trim($texto));
+}
+
+function crm_texto_busca(array $contato, array $notas)
+{
+    $partes = [
+        $contato["nome"] ?? "",
+        $contato["telefone"] ?? "",
+        preg_replace("/\D+/", "", (string) ($contato["telefone"] ?? "")),
+        $contato["origem"] ?? "",
+        $contato["assunto"] ?? "",
+        $contato["detalhes"] ?? "",
+        $contato["imovel_codigo"] ?? "",
+        $contato["imovel_rotulo"] ?? "",
+        crm_rotulo_tipo($contato["tipo"] ?? "")
+    ];
+    foreach ($notas as $nota) {
+        $partes[] = $nota["texto"] ?? "";
+    }
+    return crm_chave_busca(implode(" ", $partes));
+}
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -195,7 +260,7 @@ function crm_whats($telefone)
         <h1>Contatos</h1>
         <a href="sair.php">Sair</a>
       </div>
-      <p>Cada linha é uma pessoa, da mais recente para a mais antiga. Quem digitou no site e não clicou em enviar não aparece. A lista não mostra se a mensagem saiu no WhatsApp.</p>
+      <p>Cada linha é uma pessoa, da <strong>mais recente</strong> para a mais antiga. Use a busca para achar por nome, telefone, imóvel ou o que a pessoa procura (ex.: Maria, 2 banheiros).</p>
       <?php if ($aviso !== ""): ?><p class="crm-ok"><?= crm_h($aviso) ?></p><?php endif; ?>
       <?php if ($avisoBanco !== ""): ?><p class="crm-erro"><?= crm_h($avisoBanco) ?></p><?php endif; ?>
       <?php if ($avisoAnotacoes !== ""): ?><p class="crm-erro"><?= crm_h($avisoAnotacoes) ?></p><?php endif; ?>
@@ -230,15 +295,40 @@ function crm_whats($telefone)
         </form>
       </details>
 
+      <?php if ($contatos): ?>
+        <div class="crm-busca">
+          <label class="crm-busca__rotulo" for="crm-busca">Buscar na lista</label>
+          <input class="crm-busca__campo" type="search" id="crm-busca" placeholder="Ex.: monise, diana, 2 banheiros" autocomplete="off" enterkeyhint="search">
+          <p class="crm-busca__resumo" id="crm-busca-resumo" hidden></p>
+        </div>
+      <?php endif; ?>
+
       <?php if (!$contatos && $avisoBanco === ""): ?><p>Nenhum contato ainda.</p><?php endif; ?>
+      <p class="crm-busca-vazio" id="crm-busca-vazio" hidden>Nenhum contato com essa busca.</p>
+      <div class="crm-lista" id="crm-lista">
       <?php foreach ($contatos as $contato): ?>
         <?php $id = (int) $contato["id"]; $notas = $anotacoes[$id] ?? []; ?>
-        <article class="crm-item" id="contato-<?= $id ?>">
+        <article class="crm-item" id="contato-<?= $id ?>" data-busca="<?= crm_h(crm_texto_busca($contato, $notas)) ?>">
           <p class="crm-quando"><?= crm_h(crm_quando($contato["criado_em"])) ?></p>
           <h2><?= crm_h($contato["nome"]) ?></h2>
           <p><a href="tel:+<?= crm_h(preg_replace("/\D+/", "", $contato["telefone"])) ?>"><?= crm_h($contato["telefone"]) ?></a>
             · <a href="<?= crm_h(crm_whats($contato["telefone"])) ?>" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a></p>
-          <p><?= crm_h($contato["origem"]) ?></p>
+          <?php
+            $rotuloTipo = crm_rotulo_tipo($contato["tipo"] ?? "");
+            $codImovel = trim((string) ($contato["imovel_codigo"] ?? ""));
+            $nomeImovel = trim((string) ($contato["imovel_rotulo"] ?? ""));
+            $slugImovel = trim((string) ($contato["imovel_slug"] ?? ""));
+            $linkImovel = crm_link_imovel($slugImovel);
+          ?>
+          <p><?= crm_h($contato["origem"]) ?><?php if ($rotuloTipo !== ""): ?> · <?= crm_h($rotuloTipo) ?><?php endif; ?></p>
+          <?php if ($codImovel !== "" || $nomeImovel !== ""): ?>
+            <p class="crm-imovel">
+              Imóvel de interesse:
+              <?php if ($codImovel !== ""): ?><strong>Cód. <?= crm_h($codImovel) ?></strong><?php endif; ?>
+              <?php if ($nomeImovel !== ""): ?> — <?= crm_h($nomeImovel) ?><?php endif; ?>
+              <?php if ($linkImovel !== ""): ?> · <a href="<?= crm_h($linkImovel) ?>" target="_blank" rel="noopener noreferrer">Ver no site</a><?php endif; ?>
+            </p>
+          <?php endif; ?>
           <?php if ((string) $contato["assunto"] !== ""): ?><p><?= nl2br(crm_h($contato["assunto"])) ?></p><?php endif; ?>
           <?php if ((string) $contato["detalhes"] !== "" && $contato["detalhes"] !== $contato["assunto"]): ?>
             <pre><?= crm_h($contato["detalhes"]) ?></pre>
@@ -268,7 +358,52 @@ function crm_whats($telefone)
           </div>
         </article>
       <?php endforeach; ?>
+      </div>
     <?php endif; ?>
   </main>
+  <?php if ($entrou && $contatos): ?>
+  <script>
+  (function () {
+    var campo = document.getElementById("crm-busca");
+    if (!campo) return;
+    var itens = document.querySelectorAll(".crm-item");
+    var resumo = document.getElementById("crm-busca-resumo");
+    var vazio = document.getElementById("crm-busca-vazio");
+    function norm(texto) {
+      return String(texto || "").toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").trim();
+    }
+    function palavras(texto) {
+      return norm(texto).split(/\s+/).filter(Boolean);
+    }
+    function combina(alvo, termos) {
+      if (!termos.length) return true;
+      var texto = norm(campo.value);
+      if (texto && alvo.indexOf(texto) !== -1) return true;
+      return termos.every(function (t) { return alvo.indexOf(t) !== -1; });
+    }
+    function filtrar() {
+      var termos = palavras(campo.value);
+      var visiveis = 0;
+      itens.forEach(function (item) {
+        var alvo = norm(item.getAttribute("data-busca") || "");
+        var ok = combina(alvo, termos);
+        item.classList.toggle("crm-item--fora", !ok);
+        if (ok) visiveis++;
+      });
+      if (vazio) vazio.hidden = !termos.length || visiveis > 0;
+      if (resumo) {
+        if (!termos.length) {
+          resumo.hidden = true;
+        } else {
+          resumo.hidden = false;
+          resumo.textContent = visiveis + " de " + itens.length + " contatos";
+        }
+      }
+    }
+    campo.addEventListener("input", filtrar);
+    campo.addEventListener("search", filtrar);
+  })();
+  </script>
+  <?php endif; ?>
 </body>
 </html>

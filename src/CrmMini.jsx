@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { enviarCrm, imovelDoClique, payloadCrmMini } from "./crmContato";
 
 function assuntoDoLink(href) {
   try {
@@ -9,20 +10,10 @@ function assuntoDoLink(href) {
   }
 }
 
-function salvar(dados) {
-  return fetch("crm/salvar.php", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(dados)
-  })
-    .then((resposta) => resposta.json())
-    .then((corpo) => !!(corpo && corpo.ok))
-    .catch(() => false);
-}
-
 export function CrmMini() {
   const [aberto, setAberto] = useState(false);
   const [href, setHref] = useState("");
+  const [imovel, setImovel] = useState({ codigo: "", rotulo: "", slug: "" });
   const [erro, setErro] = useState(false);
   const [falha, setFalha] = useState(false);
   const [enviando, setEnviando] = useState(false);
@@ -30,6 +21,7 @@ export function CrmMini() {
   function fechar() {
     setAberto(false);
     setHref("");
+    setImovel({ codigo: "", rotulo: "", slug: "" });
     setErro(false);
     setFalha(false);
     setEnviando(false);
@@ -54,6 +46,7 @@ export function CrmMini() {
       evento.preventDefault();
       evento.stopPropagation();
       setHref(link.href);
+      setImovel(imovelDoClique(link));
       setErro(false);
       setFalha(false);
       setAberto(true);
@@ -87,15 +80,14 @@ export function CrmMini() {
     setErro(false);
     setFalha(false);
     setEnviando(true);
-    salvar({
+    enviarCrm(payloadCrmMini({
       nome,
       telefone,
-      origem: "WhatsApp",
+      href,
       assunto: assuntoDoLink(href),
-      pagina: location.href,
-      detalhes: "",
-      empresa: String(dados.get("empresa") || "")
-    }).then((salvou) => {
+      empresa: String(dados.get("empresa") || ""),
+      imovel
+    })).then((salvou) => {
       setEnviando(false);
       if (salvou) abrirWhatsApp(href);
       else setFalha(true);

@@ -54,6 +54,7 @@
     caixa.hidden = true;
     document.body.classList.remove("crm-mini-aberto");
     linkAberto = "";
+    imovelAberto = { codigo: "", rotulo: "", slug: "" };
     formulario.reset();
     erro.hidden = true;
     falha.hidden = true;
@@ -100,9 +101,13 @@
       nome: nome,
       telefone: telefone,
       origem: "WhatsApp",
+      tipo: "mini",
       assunto: assuntoDoLink(href),
       pagina: location.href,
       detalhes: "",
+      imovel_codigo: imovelAberto.codigo,
+      imovel_rotulo: imovelAberto.rotulo.trim(),
+      imovel_slug: imovelAberto.slug,
       empresa: formulario.empresa.value
     }).then(function (salvou) {
       botao.disabled = false;
@@ -115,11 +120,51 @@
     if (linkAberto) abrirWhatsApp(linkAberto);
   });
 
+  function imovelDoClique(link) {
+    var card = link.closest(".card");
+    if (card) {
+      var hrefFoto = (card.querySelector("a.card__foto") || {}).getAttribute("href") || "";
+      var slug = "";
+      try {
+        slug = new URL(hrefFoto, location.href).searchParams.get("id") || "";
+      } catch (e) {
+        var par = hrefFoto.match(/[?&]id=([^&]+)/);
+        slug = par ? decodeURIComponent(par[1]) : "";
+      }
+      return {
+        codigo: (card.dataset.codigo || "").trim(),
+        rotulo: (card.querySelector("h3") || {}).textContent || "",
+        slug: slug
+      };
+    }
+    var ficha = link.closest(".ficha");
+    if (ficha) {
+      var codigoBruto = ((ficha.querySelector(".ficha__codigo") || {}).textContent || "");
+      var slugUrl = "";
+      try {
+        slugUrl = new URL(location.href).searchParams.get("id") || "";
+      } catch (e2) {
+        slugUrl = "";
+      }
+      return {
+        codigo: codigoBruto.replace(/^C[oó]d\.?\s*/i, "").trim(),
+        rotulo: ((ficha.querySelector("h1") || {}).textContent || "").trim(),
+        slug: slugUrl
+      };
+    }
+    return { codigo: "", rotulo: "", slug: "" };
+  }
+
+  var imovelAberto = { codigo: "", rotulo: "", slug: "" };
+
   document.addEventListener("click", function (evento) {
     var link = evento.target.closest("a[href*='wa.me']");
     if (!link || caixa.contains(link)) return;
+    var deImovel = link.matches(".card__whats") || link.closest(".ficha") || link.dataset.crm === "sim";
+    if (!deImovel) return;
     evento.preventDefault();
     evento.stopPropagation();
+    imovelAberto = imovelDoClique(link);
     abrir(link.href);
   }, true);
 
@@ -148,9 +193,13 @@
         nome: nome.trim(),
         telefone: telefone.trim(),
         origem: "Formulário",
+        tipo: "formulario",
         assunto: desejo,
         pagina: location.href,
-        detalhes: linhas.join("\n")
+        detalhes: linhas.join("\n"),
+        imovel_codigo: "",
+        imovel_rotulo: "",
+        imovel_slug: ""
       }).then(function () {
         if (aviso) aviso.hidden = false;
         window.open("https://wa.me/5514981066430?text=" + encodeURIComponent(linhas.join("\n")), "_blank", "noopener");

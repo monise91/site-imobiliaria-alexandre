@@ -166,9 +166,13 @@ export function PaginaInicial() {
           nome: procura.querySelector("#procura-nome").value.trim(),
           telefone: procura.querySelector("#procura-telefone").value.trim(),
           origem: "Formulário",
+          tipo: "formulario",
           assunto: "Procura imóvel: " + desejo,
           pagina: location.href,
-          detalhes: linhas.join("\n")
+          detalhes: linhas.join("\n"),
+          imovel_codigo: "",
+          imovel_rotulo: "",
+          imovel_slug: ""
         })
       }).finally(() => {
         if (aviso) aviso.hidden = false;

@@ -219,6 +219,54 @@ body {
   margin-top: 0.6rem;
 }
 
+.crm-imovel {
+  margin: 0.35rem 0 0.5rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  background: #f1f2fb;
+  line-height: 1.45;
+}
+
+.crm-busca {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 14px;
+  background: var(--branco);
+}
+
+.crm-busca__rotulo {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 700;
+  color: var(--azul);
+}
+
+.crm-busca__campo {
+  display: block;
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--cinza-borda);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 1rem;
+}
+
+.crm-busca__campo:focus {
+  outline: 2px solid var(--azul-claro);
+  outline-offset: 1px;
+}
+
+.crm-busca__resumo,
+.crm-busca-vazio {
+  margin: 0.55rem 0 0;
+  font-size: 0.92rem;
+  color: var(--cinza-escuro);
+}
+
+.crm-item--fora {
+  display: none !important;
+}
+
 @media (max-width: 600px) {
   .crm-form {
     grid-template-columns: 1fr;

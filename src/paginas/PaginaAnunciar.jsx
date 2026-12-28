@@ -39,9 +39,13 @@ export function PaginaAnunciar() {
           nome: nome.trim(),
           telefone: telefone.trim(),
           origem: "Formulário",
+          tipo: "formulario",
           assunto: desejo,
           pagina: location.href,
-          detalhes: linhas.join("\n")
+          detalhes: linhas.join("\n"),
+          imovel_codigo: "",
+          imovel_rotulo: "",
+          imovel_slug: ""
         })
       }).finally(() => {
         if (aviso) aviso.hidden = false;

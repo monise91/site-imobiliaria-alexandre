@@ -1,0 +1,7 @@
+DirectoryIndex index.php
+RewriteEngine On
+RewriteBase /crm/
+
+# Endereço limpo: /crm/ em vez de /crm/index.php
+RewriteCond %{THE_REQUEST} \s/+crm/index\.php[\s?] [NC]
+RewriteRule ^index\.php$ /crm/ [R=301,L,QSA]
