@@ -42,7 +42,14 @@ export function Seo({ titulo, descricao, imagem, tipoOg = "website", jsonLdExtra
   const { pathname, search } = useLocation();
   const canonico = useMemo(() => {
     const path = caminhoCanonico(pathname);
-    return `${SITE_URL}${path === "/" ? "" : path}${search}`;
+    const base = `${SITE_URL}${path === "/" ? "" : path}`;
+    const imovel = path === "/imovel" || path === "/imovel.html";
+    const sobre = path === "/sobre" || path === "/sobre/";
+    const contato = path === "/contato" || path === "/contato/";
+    if (imovel && search) return `${base}${search}`;
+    if (sobre) return `${SITE_URL}/sobre/`;
+    if (contato) return `${SITE_URL}/contato/`;
+    return base;
   }, [pathname, search]);
 
   const imgAbs = urlAbsoluta(imagem || "assets/logo-marca.png");

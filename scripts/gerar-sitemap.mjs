@@ -15,6 +15,7 @@ const estaticas = [
   { path: "/anunciar", priority: "0.8" },
   { path: "/sobre/", priority: "0.5" },
   { path: "/contato/", priority: "0.55" },
+  { path: "/comunicado", priority: "0.45" },
   { path: "/politica-de-privacidade", priority: "0.3" }
 ];
 

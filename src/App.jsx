@@ -3,6 +3,9 @@ import alugarHtml from "./conteudo/alugar.html?raw";
 import comprarHtml from "./conteudo/comprar.html?raw";
 import permutaHtml from "./conteudo/permuta.html?raw";
 import politicaHtml from "./conteudo/politica-de-privacidade.html?raw";
+import sobreHtml from "./conteudo/sobre.html?raw";
+import contatoHtml from "./conteudo/contato.html?raw";
+import comunicadoHtml from "./conteudo/comunicado.html?raw";
 import { PaginaAnunciar } from "./paginas/PaginaAnunciar";
 import { PaginaEstatica } from "./paginas/PaginaEstatica";
 import { PaginaImovel } from "./paginas/PaginaImovel";
@@ -56,6 +59,42 @@ function Politica() {
   );
 }
 
+function Sobre() {
+  return (
+    <PaginaEstatica
+      html={sobreHtml}
+      classeCorpo="pagina-imovel"
+      zap="Olá, vim do site. Quero falar com o corretor."
+      titulo="Sobre o escritório · José Amim Alexandre"
+      descricao="Sobre o escritório de José Amim Alexandre, corretor de imóveis em Conchas, SP. CRECI 31.552-F. Mais de 40 anos no mercado."
+    />
+  );
+}
+
+function Contato() {
+  return (
+    <PaginaEstatica
+      html={contatoHtml}
+      classeCorpo="pagina-imovel"
+      zap="Olá, vim do site. Quero falar com o corretor."
+      titulo="Contato · José Amim Alexandre"
+      descricao="Telefone, WhatsApp e endereço do escritório José Amim Alexandre, corretor de imóveis em Conchas, SP."
+    />
+  );
+}
+
+function Comunicado() {
+  return (
+    <PaginaEstatica
+      html={comunicadoHtml}
+      classeCorpo="pagina-imovel"
+      zap="Olá, vim do site. Assunto administrativo: contrato, documentação, vistoria ou repasse."
+      titulo="Comunicado aos clientes · José Amim Alexandre"
+      descricao="Canal oficial de WhatsApp para contratos, documentação, vistorias, repasses e suporte administrativo. José Amim Alexandre, CRECI 31.552-F."
+    />
+  );
+}
+
 export function App() {
   return (
     <BrowserRouter>
@@ -74,6 +113,12 @@ export function App() {
         <Route path="/imovel.html" element={<PaginaImovel />} />
         <Route path="/politica-de-privacidade" element={<Politica />} />
         <Route path="/politica-de-privacidade.html" element={<Politica />} />
+        <Route path="/sobre" element={<Sobre />} />
+        <Route path="/sobre/" element={<Sobre />} />
+        <Route path="/contato" element={<Contato />} />
+        <Route path="/contato/" element={<Contato />} />
+        <Route path="/comunicado" element={<Comunicado />} />
+        <Route path="/comunicado.html" element={<Comunicado />} />
       </Routes>
     </BrowserRouter>
   );

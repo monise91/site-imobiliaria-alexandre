@@ -4,6 +4,7 @@ import { imoveis, imovelNaVitrine } from "../dados/imoveis";
 import { jsonLdImovel, SITE_URL } from "../seoDados";
 import { Layout } from "../Layout";
 import { Seo } from "../Seo";
+import { aplicarCarregamentoImagens } from "../utilImagens";
 
 const destinos = {
   comprar: { href: "/comprar", frase: "Veja outros imóveis à venda" },
@@ -17,7 +18,7 @@ const destinos = {
 
 function Foto({ foto, onClick, className }) {
   return (
-    <button type="button" className={className} onClick={onClick}>
+    <button type="button" className={className} onClick={onClick} aria-label={"Ver foto: " + foto.alt}>
       <img src={foto.src} alt={foto.alt} />
       <span className="foto__marca" aria-hidden="true">
         <img src={"assets/marca_d'agua.png"} alt="" />
@@ -38,6 +39,10 @@ export function PaginaImovel() {
     setIndice(0);
     setFaixaAberta(false);
   }, [id]);
+
+  useEffect(() => {
+    aplicarCarregamentoImagens(document.getElementById("ficha"));
+  }, [id, faixaAberta]);
 
   if (!imovel) {
     return (
@@ -67,7 +72,7 @@ export function PaginaImovel() {
   const unica = imovel.imagens.length < 2;
   const muitas = imovel.imagens.length > 5;
   const foto = imovel.imagens[indice] || imovel.imagens[0];
-  const zap = (texto) => "https://wa.me/5514981066430?text=Ol%C3%A1%2C%20vim%20do%20site.%20Quero%20falar%20com%20o%20corretor." + encodeURIComponent(texto);
+  const zap = (texto) => "https://wa.me/5514981066430?text=" + encodeURIComponent(texto);
 
   return (
     <Layout classeCorpo="pagina-imovel" zap="Olá, vim do site. Quero falar com o corretor.">

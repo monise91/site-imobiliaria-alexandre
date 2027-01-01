@@ -241,14 +241,42 @@ body {
   color: var(--azul);
 }
 
+.crm-busca__linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: stretch;
+}
+
 .crm-busca__campo {
-  display: block;
-  width: 100%;
+  flex: 1 1 12rem;
+  min-width: 0;
   padding: 0.7rem 0.85rem;
   border: 1px solid var(--cinza-borda);
   border-radius: 10px;
   font: inherit;
   font-size: 1rem;
+}
+
+.crm-busca__enviar,
+.crm-busca__limpar {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.7rem 1.1rem;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.crm-busca__enviar {
+  background: var(--azul);
+  color: var(--branco);
+}
+
+.crm-busca__limpar {
+  background: var(--cinza-claro);
+  color: var(--cinza-escuro);
 }
 
 .crm-busca__campo:focus {

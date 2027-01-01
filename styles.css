@@ -26,6 +26,13 @@ body {
   font-family: Roboto, "Segoe UI", sans-serif;
   color: var(--tinta);
   background: var(--cinza-claro);
+  overflow-x: clip;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
 }
 
 .sr {
@@ -112,8 +119,8 @@ body {
   flex-direction: column;
   justify-content: center;
   gap: 5px;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -1856,8 +1863,22 @@ a:focus-visible {
   padding-left: 1.2rem;
 }
 
-.texto a {
+.texto a:not(.voltar):not(.zap) {
   color: var(--azul);
+}
+
+.texto a.voltar,
+.ficha.texto .voltar {
+  color: #fff;
+  background: var(--azul);
+}
+
+.texto a.voltar:hover,
+.texto a.voltar:focus-visible,
+.ficha.texto .voltar:hover,
+.ficha.texto .voltar:focus-visible {
+  background: var(--azul-claro);
+  color: #fff;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3274,6 +3295,14 @@ a.zap:focus-visible,
 
 .hero a.zap {
   margin-top: clamp(0.4rem, 1.6vh, 1rem);
+}
+
+@media (max-width: 760px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
 }
 
 @media (max-width: 900px) {

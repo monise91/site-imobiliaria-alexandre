@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
 import { filtrarLista } from "../filtrar";
+import { aplicarCarregamentoImagens } from "../utilImagens";
 import { htmlParaReact } from "../html";
 import { Layout } from "../Layout";
 import { Seo } from "../Seo";
@@ -12,6 +13,7 @@ export function PaginaEstatica({ html, titulo, descricao, classeCorpo, zap }) {
 
   useEffect(() => {
     filtrarLista(ref.current, params);
+    aplicarCarregamentoImagens(ref.current);
   }, [params, conteudo]);
 
   return (

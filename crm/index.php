@@ -260,7 +260,7 @@ function crm_texto_busca(array $contato, array $notas)
         <h1>Contatos</h1>
         <a href="sair.php">Sair</a>
       </div>
-      <p>Cada linha é uma pessoa, da <strong>mais recente</strong> para a mais antiga. Use a busca para achar por nome, telefone, imóvel ou o que a pessoa procura (ex.: Maria, 2 banheiros).</p>
+      <p>Cada linha é uma pessoa, da <strong>mais recente</strong> para a mais antiga. Digite, clique em <strong>Buscar</strong> e a lista mostra <strong>só</strong> quem combina (na mesma ordem de data).</p>
       <?php if ($aviso !== ""): ?><p class="crm-ok"><?= crm_h($aviso) ?></p><?php endif; ?>
       <?php if ($avisoBanco !== ""): ?><p class="crm-erro"><?= crm_h($avisoBanco) ?></p><?php endif; ?>
       <?php if ($avisoAnotacoes !== ""): ?><p class="crm-erro"><?= crm_h($avisoAnotacoes) ?></p><?php endif; ?>
@@ -296,19 +296,23 @@ function crm_texto_busca(array $contato, array $notas)
       </details>
 
       <?php if ($contatos): ?>
-        <div class="crm-busca">
+        <form class="crm-busca" id="crm-busca-form" action="#crm-lista">
           <label class="crm-busca__rotulo" for="crm-busca">Buscar na lista</label>
-          <input class="crm-busca__campo" type="search" id="crm-busca" placeholder="Ex.: monise, diana, 2 banheiros" autocomplete="off" enterkeyhint="search">
+          <div class="crm-busca__linha">
+            <input class="crm-busca__campo" type="search" id="crm-busca" name="q" placeholder="Ex.: nome, 3 quartos, mini cadastro, código 01" autocomplete="off" enterkeyhint="search">
+            <button class="crm-busca__enviar" type="submit">Buscar</button>
+            <button class="crm-busca__limpar" type="button" id="crm-busca-limpar">Limpar</button>
+          </div>
           <p class="crm-busca__resumo" id="crm-busca-resumo" hidden></p>
-        </div>
+        </form>
       <?php endif; ?>
 
       <?php if (!$contatos && $avisoBanco === ""): ?><p>Nenhum contato ainda.</p><?php endif; ?>
       <p class="crm-busca-vazio" id="crm-busca-vazio" hidden>Nenhum contato com essa busca.</p>
       <div class="crm-lista" id="crm-lista">
-      <?php foreach ($contatos as $contato): ?>
-        <?php $id = (int) $contato["id"]; $notas = $anotacoes[$id] ?? []; ?>
-        <article class="crm-item" id="contato-<?= $id ?>" data-busca="<?= crm_h(crm_texto_busca($contato, $notas)) ?>">
+      <?php $ordemLista = 0; foreach ($contatos as $contato): ?>
+        <?php $id = (int) $contato["id"]; $notas = $anotacoes[$id] ?? []; $ordemLista++; ?>
+        <article class="crm-item" id="contato-<?= $id ?>" data-ordem="<?= $ordemLista ?>" data-busca="<?= crm_h(crm_texto_busca($contato, $notas)) ?>">
           <p class="crm-quando"><?= crm_h(crm_quando($contato["criado_em"])) ?></p>
           <h2><?= crm_h($contato["nome"]) ?></h2>
           <p><a href="tel:+<?= crm_h(preg_replace("/\D+/", "", $contato["telefone"])) ?>"><?= crm_h($contato["telefone"]) ?></a>
@@ -365,8 +369,9 @@ function crm_texto_busca(array $contato, array $notas)
   <script>
   (function () {
     var campo = document.getElementById("crm-busca");
-    if (!campo) return;
-    var itens = document.querySelectorAll(".crm-item");
+    var lista = document.getElementById("crm-lista");
+    if (!campo || !lista) return;
+    var todos = Array.prototype.slice.call(lista.querySelectorAll(".crm-item"));
     var resumo = document.getElementById("crm-busca-resumo");
     var vazio = document.getElementById("crm-busca-vazio");
     function norm(texto) {
@@ -375,33 +380,60 @@ function crm_texto_busca(array $contato, array $notas)
     function palavras(texto) {
       return norm(texto).split(/\s+/).filter(Boolean);
     }
-    function combina(alvo, termos) {
+    function combina(alvo, termos, consultaInteira) {
       if (!termos.length) return true;
-      var texto = norm(campo.value);
-      if (texto && alvo.indexOf(texto) !== -1) return true;
+      if (consultaInteira && alvo.indexOf(consultaInteira) !== -1) return true;
       return termos.every(function (t) { return alvo.indexOf(t) !== -1; });
     }
-    function filtrar() {
-      var termos = palavras(campo.value);
-      var visiveis = 0;
-      itens.forEach(function (item) {
-        var alvo = norm(item.getAttribute("data-busca") || "");
-        var ok = combina(alvo, termos);
-        item.classList.toggle("crm-item--fora", !ok);
-        if (ok) visiveis++;
+    function porOrdem(a, b) {
+      return Number(a.getAttribute("data-ordem") || 0) - Number(b.getAttribute("data-ordem") || 0);
+    }
+    function montarLista(itens) {
+      while (lista.firstChild) {
+        lista.removeChild(lista.firstChild);
+      }
+      itens.slice().sort(porOrdem).forEach(function (item) {
+        lista.appendChild(item);
       });
-      if (vazio) vazio.hidden = !termos.length || visiveis > 0;
+    }
+    function mostrarTodos() {
+      montarLista(todos);
+      if (vazio) vazio.hidden = true;
+      if (resumo) resumo.hidden = true;
+    }
+    function filtrar() {
+      var consulta = norm(campo.value);
+      var termos = palavras(campo.value);
+      if (!termos.length) {
+        mostrarTodos();
+        return;
+      }
+      var encaixam = todos.filter(function (item) {
+        var alvo = norm(item.getAttribute("data-busca") || "");
+        return combina(alvo, termos, consulta);
+      });
+      montarLista(encaixam);
+      if (vazio) vazio.hidden = encaixam.length > 0;
       if (resumo) {
-        if (!termos.length) {
-          resumo.hidden = true;
-        } else {
-          resumo.hidden = false;
-          resumo.textContent = visiveis + " de " + itens.length + " contatos";
-        }
+        resumo.hidden = false;
+        resumo.textContent = encaixam.length + " de " + todos.length + " contatos";
       }
     }
-    campo.addEventListener("input", filtrar);
-    campo.addEventListener("search", filtrar);
+    var formulario = document.getElementById("crm-busca-form");
+    if (formulario) {
+      formulario.addEventListener("submit", function (evento) {
+        evento.preventDefault();
+        filtrar();
+      });
+    }
+    var limpar = document.getElementById("crm-busca-limpar");
+    if (limpar) {
+      limpar.addEventListener("click", function () {
+        campo.value = "";
+        mostrarTodos();
+        campo.focus();
+      });
+    }
   })();
   </script>
   <?php endif; ?>

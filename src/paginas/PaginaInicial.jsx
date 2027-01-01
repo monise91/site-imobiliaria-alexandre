@@ -4,6 +4,7 @@ import homeHtml from "../conteudo/home.html?raw";
 import { htmlParaReact } from "../html";
 import { Layout } from "../Layout";
 import { Seo } from "../Seo";
+import { aplicarCarregamentoImagens } from "../utilImagens";
 
 export function PaginaInicial() {
   const ref = useRef(null);
@@ -176,7 +177,7 @@ export function PaginaInicial() {
         })
       }).finally(() => {
         if (aviso) aviso.hidden = false;
-        window.open("https://wa.me/5514981066430?text=Ol%C3%A1%2C%20vim%20do%20site.%20Quero%20falar%20com%20o%20corretor." + encodeURIComponent(linhas.join("\n")), "_blank", "noopener");
+        window.open("https://wa.me/5514981066430?text=" + encodeURIComponent(linhas.join("\n")), "_blank", "noopener");
       });
     }
 
@@ -222,6 +223,10 @@ export function PaginaInicial() {
       estreito.removeEventListener("change", entrar);
       reduzir.removeEventListener("change", entrar);
     };
+  }, [conteudo]);
+
+  useEffect(() => {
+    aplicarCarregamentoImagens(ref.current);
   }, [conteudo]);
 
   return (

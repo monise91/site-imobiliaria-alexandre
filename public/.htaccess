@@ -11,13 +11,17 @@ RewriteRule ^contato$ /contato/ [R=301,L]
 RewriteRule ^about$ /about/ [R=301,L]
 RewriteRule ^contact$ /contact/ [R=301,L]
 
+# Sobre e contato com o layout do app (antes de servir HTML estático da pasta)
+RewriteRule ^sobre/?$ index.html [L]
+RewriteRule ^contato/?$ index.html [L]
+
 # Arquivos e pastas reais
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
 
 # Rotas do app React (SPA)
-RewriteRule ^(comprar|alugar|anunciar|permuta|imovel|politica-de-privacidade)(\.html)?$ index.html [L]
+RewriteRule ^(comprar|alugar|anunciar|permuta|imovel|politica-de-privacidade|comunicado)(\.html)?$ index.html [L]
 RewriteRule ^$ index.html [L]
 RewriteRule ^index\.html$ - [L]
 

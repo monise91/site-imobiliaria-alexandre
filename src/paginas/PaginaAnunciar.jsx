@@ -49,7 +49,7 @@ export function PaginaAnunciar() {
         })
       }).finally(() => {
         if (aviso) aviso.hidden = false;
-        window.open("https://wa.me/5514981066430?text=Ol%C3%A1%2C%20vim%20do%20site.%20Quero%20falar%20com%20o%20corretor." + encodeURIComponent(linhas.join("\n")), "_blank", "noopener");
+        window.open("https://wa.me/5514981066430?text=" + encodeURIComponent(linhas.join("\n")), "_blank", "noopener");
       });
     }
 

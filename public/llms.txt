@@ -11,6 +11,7 @@
 - [Anunciar imóvel](https://www.joseamimalexandre.com.br/anunciar)
 - [Sobre nós](https://www.joseamimalexandre.com.br/sobre/)
 - [Contato](https://www.joseamimalexandre.com.br/contato/)
+- [Comunicado aos clientes (canal administrativo)](https://www.joseamimalexandre.com.br/comunicado)
 - [About](https://www.joseamimalexandre.com.br/about/)
 - [Contact](https://www.joseamimalexandre.com.br/contact/)
 

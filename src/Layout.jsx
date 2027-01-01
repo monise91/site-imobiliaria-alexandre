@@ -6,7 +6,7 @@ import { CrmMini } from "./CrmMini";
 import { htmlParaReact } from "./html";
 
 function linkZap(texto) {
-  return "https://wa.me/5514981066430?text=Ol%C3%A1%2C%20vim%20do%20site.%20Quero%20falar%20com%20o%20corretor." + encodeURIComponent(texto);
+  return "https://wa.me/5514981066430?text=" + encodeURIComponent(texto);
 }
 
 function IconeWhats() {
